@@ -1,0 +1,211 @@
+mysql> create database dblab10;
+Query OK, 1 row affected (0.05 sec)
+
+mysql> use dblab10;
+Database changed
+mysql> CREATE TABLE Employee (
+    ->     id INT PRIMARY KEY,
+    ->     name VARCHAR(50) NOT NULL,
+    ->     department VARCHAR(50) NOT NULL,
+    ->     job_title VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> INSERT INTO Employee VALUES
+    -> (1, 'person_1', 'CSE', 'Professor'),
+    -> (2, 'person_2', 'EEE', 'Assistant'),
+    -> (3, 'person_3', 'CSE', 'Professor'),
+    -> (4, 'person_4', 'EEE', 'Professor');
+Query OK, 4 rows affected (0.02 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select *from employee;
++----+----------+------------+-----------+
+| id | name     | department | job_title |
++----+----------+------------+-----------+
+|  1 | person_1 | CSE        | Professor |
+|  2 | person_2 | EEE        | Assistant |
+|  3 | person_3 | CSE        | Professor |
+|  4 | person_4 | EEE        | Professor |
++----+----------+------------+-----------+
+4 rows in set (0.01 sec)
+
+mysql> CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password123';
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'newuser'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> FLUSH PRIVILEGES;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE Employee_Log (
+    ->     emp_id INT,
+    ->     name VARCHAR(50),
+    ->     department VARCHAR(50),
+    ->     job_title VARCHAR(50),
+    ->     inserted_at DATETIME
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DELIMITER //
+mysql> 
+mysql> CREATE TRIGGER after_emp_insert
+    -> AFTER INSERT ON Employee
+    -> FOR EACH ROW
+    -> BEGIN
+    ->     INSERT INTO Employee_Log (emp_name) 
+    ->     VALUES (NEW.name);
+    -> END //
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql> DELIMITER ;
+mysql> SELECT * FROM Employee_Log;
+Empty set (0.01 sec)
+
+mysql> insert into employee values(1,'person_5','ME','associate prof.');
+ERROR 1062 (23000): Duplicate entry '1' for key 'employee.PRIMARY'
+mysql> insert into employee values(8,'person_5','ME','associate prof.');
+ERROR 1054 (42S22): Unknown column 'emp_name' in 'field list'
+mysql> INSERT INTO Employee VALUES (8, 'person_5', 'ME', 'associate prof.');
+ERROR 1054 (42S22): Unknown column 'emp_name' in 'field list'
+mysql> INSERT INTO Employee_log VALUES (8, 'person_5', 'ME', 'associate prof.');
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO Employee (id, name, department, job_title)
+    -> VALUES (8, 'person_5', 'ME', 'associate prof.');
+ERROR 1054 (42S22): Unknown column 'emp_name' in 'field list'
+mysql> CREATE TABLE IF NOT EXISTS Employee_Log (
+    ->     log_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     emp_name VARCHAR(50),
+    ->     log_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    -> );
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql> DELIMITER //
+mysql> 
+mysql> CREATE TRIGGER after_emp_insert
+    -> AFTER INSERT ON Employee
+    -> FOR EACH ROW
+    -> BEGIN
+    ->     INSERT INTO Employee_Log (emp_name) 
+    ->     VALUES (NEW.name);
+    -> END //
+ERROR 1359 (HY000): Trigger already exists
+mysql> 
+mysql> DELIMITER ;
+mysql> INSERT INTO Employee VALUES (5, 'person_5', 'IIT', 'Professor');
+ERROR 1054 (42S22): Unknown column 'emp_name' in 'field list'
+mysql> INSERT INTO Employee (id, name, department, job_title)
+    -> VALUES (5, 'person_5', 'ME', 'Associate Prof.');
+ERROR 1054 (42S22): Unknown column 'emp_name' in 'field list'
+mysql> INSERT INTO Employee (id, emp_name, department, job_title) VALUES (5, 'person_5', 'ME', 'Associate Prof.');
+ERROR 1054 (42S22): Unknown column 'emp_name' in 'field list'
+mysql> CREATE VIEW CSE_Employees AS
+    -> SELECT id, name, department, job_title
+    -> FROM Employee
+    -> WHERE department = 'CSE';
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE VIEW CSE_Professors AS
+    -> SELECT id, name, department, job_title
+    -> FROM Employee
+    -> WHERE department = 'CSE'
+    ->   AND job_title = 'Professor';
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select *from view_cse professors;
+ERROR 1146 (42S02): Table 'dblab10.view_cse' doesn't exist
+mysql> select *from view_cse_professors;
+ERROR 1146 (42S02): Table 'dblab10.view_cse_professors' doesn't exist
+mysql> SELECT * FROM CSE_Professors;
++----+----------+------------+-----------+
+| id | name     | department | job_title |
++----+----------+------------+-----------+
+|  1 | person_1 | CSE        | Professor |
+|  3 | person_3 | CSE        | Professor |
++----+----------+------------+-----------+
+2 rows in set (0.02 sec)
+
+mysql> insert into employee values(5,'person_5','cse','professor');
+ERROR 1054 (42S22): Unknown column 'emp_name' in 'field list'
+mysql> INSERT INTO Employee (id, name, department, job_title)
+    -> VALUES (6, 'person_6', 'CSE', 'Professor');
+ERROR 1054 (42S22): Unknown column 'emp_name' in 'field list'
+mysql> 
+mysql> SELECT * FROM Employee;
++----+----------+------------+-----------+
+| id | name     | department | job_title |
++----+----------+------------+-----------+
+|  1 | person_1 | CSE        | Professor |
+|  2 | person_2 | EEE        | Assistant |
+|  3 | person_3 | CSE        | Professor |
+|  4 | person_4 | EEE        | Professor |
++----+----------+------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT * FROM Employee_Log;
+Empty set (0.00 sec)
+
+mysql> DROP TRIGGER IF EXISTS after_emp_insert;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> DELIMITER //
+mysql> 
+mysql> CREATE TRIGGER after_emp_insert
+    -> AFTER INSERT ON Employee
+    -> FOR EACH ROW
+    -> BEGIN
+    ->     INSERT INTO Employee_Log (emp_id, name, department, job_title, inserted_at)
+    ->     VALUES (NEW.id, NEW.name, NEW.department, NEW.job_title, NOW());
+    -> END //
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql> DELIMITER ;
+mysql> INSERT INTO Employee (id, name, department, job_title)
+    -> VALUES (5, 'person_5', 'CSE', 'Professor');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> 
+mysql> SELECT * FROM Employee;
++----+----------+------------+-----------+
+| id | name     | department | job_title |
++----+----------+------------+-----------+
+|  1 | person_1 | CSE        | Professor |
+|  2 | person_2 | EEE        | Assistant |
+|  3 | person_3 | CSE        | Professor |
+|  4 | person_4 | EEE        | Professor |
+|  5 | person_5 | CSE        | Professor |
++----+----------+------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Employee_Log;
++--------+----------+------------+-----------+---------------------+
+| emp_id | name     | department | job_title | inserted_at         |
++--------+----------+------------+-----------+---------------------+
+|      5 | person_5 | CSE        | Professor | 2026-01-21 16:50:25 |
++--------+----------+------------+-----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'newuser'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> mysql> GRANT SELECT ON View_IIT_All TO 'db_user'@'localhost';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'mysql> GRANT SELECT ON View_IIT_All TO 'db_user'@'localhost'' at line 1
+mysql> GRANT SELECT ON dblab10.CSE_Employees TO 'newuser'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> show grants for 'db_user'@'localhost';
+ERROR 1141 (42000): There is no such grant defined for user 'db_user' on host 'localhost'
+mysql> show grants for 'newuser'@'localhost';
++--------------------------------------------------------------------+
+| Grants for newuser@localhost                                       |
++--------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `newuser`@`localhost`                        |
+| GRANT SELECT ON `dblab10`.`cse_employees` TO `newuser`@`localhost` |
++--------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> Terminal close -- exit!

@@ -1,0 +1,276 @@
+mysql> CREATE DATABASE Online_Medical_Appointment_Booking_System;
+ERROR 1007 (HY000): Can't create database 'online_medical_appointment_booking_system'; database exists
+mysql> DROP DATABASE  Online_Medical_Appointment_Booking_System;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE DATABASE Online_Medical_Appointment_Booking_System;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> CREATE DATABASE IF NOT EXISTS medical_appointment_system;
+Query OK, 1 row affected, 1 warning (0.00 sec)
+
+mysql> USE medical_appointment_system;
+Database changed
+mysql> 
+mysql> CREATE TABLE hospital (
+    ->     hospital_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     hospital_name VARCHAR(100) NOT NULL,
+    ->     location VARCHAR(150),
+    ->     contact_number VARCHAR(20)
+    -> );
+ERROR 1050 (42S01): Table 'hospital' already exists
+mysql> 
+mysql> CREATE TABLE doctor (
+    ->     doctor_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     doctor_name VARCHAR(100) NOT NULL,
+    ->     specialization VARCHAR(100),
+    ->     qualification VARCHAR(100),
+    ->     contact_number VARCHAR(20),
+    ->     hospital_id INT,
+    ->     FOREIGN KEY (hospital_id) REFERENCES hospital(hospital_id) ON DELETE SET NULL
+    -> );
+ERROR 1050 (42S01): Table 'doctor' already exists
+mysql> 
+mysql> CREATE TABLE patient (
+    ->     patient_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     first_name VARCHAR(50) NOT NULL,
+    ->     last_name VARCHAR(50),
+    ->     age INT,
+    ->     gender ENUM('Male','Female','Other'),
+    ->     contact_number VARCHAR(20),
+    ->     email VARCHAR(100),
+    ->     address VARCHAR(255)
+    -> );
+ERROR 1050 (42S01): Table 'patient' already exists
+mysql> 
+mysql> CREATE TABLE appointment (
+    ->     appointment_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     appointment_date DATE NOT NULL,
+    ->     time_slot TIME NOT NULL,
+    ->     patient_id INT,
+    ->     doctor_id INT,
+    ->     appointment_status ENUM('Confirmed','Cancelled','Completed') DEFAULT 'Confirmed',
+    ->     FOREIGN KEY (patient_id) REFERENCES patient(patient_id) ON DELETE CASCADE,
+    ->     FOREIGN KEY (doctor_id) REFERENCES doctor(doctor_id) ON DELETE CASCADE
+    -> );
+ERROR 1050 (42S01): Table 'appointment' already exists
+mysql> 
+mysql> CREATE TABLE login (
+    ->     login_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     user_type ENUM('Patient','Doctor') NOT NULL,
+    ->     user_id INT NOT NULL,
+    ->     password VARCHAR(255) NOT NULL,
+    ->     CONSTRAINT fk_patient_login FOREIGN KEY (user_id) REFERENCES patient(patient_id) ON DELETE CASCADE,
+    ->     CONSTRAINT fk_doctor_login FOREIGN KEY (user_id) REFERENCES doctor(doctor_id) ON DELETE CASCADE
+    -> );
+ERROR 1050 (42S01): Table 'login' already exists
+mysql> USE Online_Medical_Appointment_Booking_System;
+Database changed
+mysql> CREATE DATABASE IF NOT EXISTS medical_appointment_system;
+Query OK, 1 row affected, 1 warning (0.01 sec)
+
+mysql> USE medical_appointment_system;
+Database changed
+mysql> 
+mysql> CREATE TABLE hospital (
+    ->     hospital_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     hospital_name VARCHAR(100) NOT NULL,
+    ->     location VARCHAR(150),
+    ->     contact_number VARCHAR(20)
+    -> );
+ERROR 1050 (42S01): Table 'hospital' already exists
+mysql> 
+mysql> CREATE TABLE doctor (
+    ->     doctor_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     doctor_name VARCHAR(100) NOT NULL,
+    ->     specialization VARCHAR(100),
+    ->     qualification VARCHAR(100),
+    ->     contact_number VARCHAR(20),
+    ->     hospital_id INT,
+    ->     FOREIGN KEY (hospital_id) REFERENCES hospital(hospital_id) ON DELETE SET NULL
+    -> );
+ERROR 1050 (42S01): Table 'doctor' already exists
+mysql> 
+mysql> CREATE TABLE patient (
+    ->     patient_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     first_name VARCHAR(50) NOT NULL,
+    ->     last_name VARCHAR(50),
+    ->     age INT,
+    ->     gender ENUM('Male','Female','Other'),
+    ->     contact_number VARCHAR(20),
+    ->     email VARCHAR(100),
+    ->     address VARCHAR(255)
+    -> );
+ERROR 1050 (42S01): Table 'patient' already exists
+mysql> 
+mysql> CREATE TABLE appointment (
+    ->     appointment_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     appointment_date DATE NOT NULL,
+    ->     time_slot TIME NOT NULL,
+    ->     patient_id INT,
+    ->     doctor_id INT,
+    ->     appointment_status ENUM('Confirmed','Cancelled','Completed') DEFAULT 'Confirmed',
+    ->     FOREIGN KEY (patient_id) REFERENCES patient(patient_id) ON DELETE CASCADE,
+    ->     FOREIGN KEY (doctor_id) REFERENCES doctor(doctor_id) ON DELETE CASCADE
+    -> );
+ERROR 1050 (42S01): Table 'appointment' already exists
+mysql> 
+mysql> CREATE TABLE login (
+    ->     login_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     user_type ENUM('Patient','Doctor') NOT NULL,
+    ->     user_id INT NOT NULL,
+    ->     password VARCHAR(255) NOT NULL,
+    ->     CONSTRAINT fk_patient_login FOREIGN KEY (user_id) REFERENCES patient(patient_id) ON DELETE CASCADE,
+    ->     CONSTRAINT fk_doctor_login FOREIGN KEY (user_id) REFERENCES doctor(doctor_id) ON DELETE CASCADE
+    -> );
+ERROR 1050 (42S01): Table 'login' already exists
+mysql> CREATE DATABASE IF NOT EXISTS medical_appointment_system;
+Query OK, 1 row affected, 1 warning (0.01 sec)
+
+mysql> USE medical_appointment_system;
+Database changed
+mysql> 
+mysql> DROP TABLE IF EXISTS login;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> DROP TABLE IF EXISTS appointment;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> DROP TABLE IF EXISTS doctor;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DROP TABLE IF EXISTS patient;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DROP TABLE IF EXISTS hospital;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> 
+mysql> CREATE TABLE hospital (
+    ->     hospital_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     hospital_name VARCHAR(100) NOT NULL,
+    ->     location VARCHAR(150),
+    ->     contact_number VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> 
+mysql> CREATE TABLE doctor (
+    ->     doctor_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     doctor_name VARCHAR(100) NOT NULL,
+    ->     specialization VARCHAR(100),
+    ->     qualification VARCHAR(100),
+    ->     contact_number VARCHAR(20),
+    ->     hospital_id INT,
+    ->     FOREIGN KEY (hospital_id) REFERENCES hospital(hospital_id) ON DELETE SET NULL
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> 
+mysql> CREATE TABLE patient (
+    ->     patient_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     first_name VARCHAR(50) NOT NULL,
+    ->     last_name VARCHAR(50),
+    ->     age INT,
+    ->     gender ENUM('Male','Female','Other'),
+    ->     contact_number VARCHAR(20),
+    ->     email VARCHAR(100),
+    ->     address VARCHAR(255)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> 
+mysql> CREATE TABLE appointment (
+    ->     appointment_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     appointment_date DATE NOT NULL,
+    ->     time_slot TIME NOT NULL,
+    ->     patient_id INT,
+    ->     doctor_id INT,
+    ->     appointment_status ENUM('Confirmed','Cancelled','Completed') DEFAULT 'Confirmed',
+    ->     FOREIGN KEY (patient_id) REFERENCES patient(patient_id) ON DELETE CASCADE,
+    ->     FOREIGN KEY (doctor_id) REFERENCES doctor(doctor_id) ON DELETE CASCADE
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> 
+mysql> CREATE TABLE login (
+    ->     login_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     user_type ENUM('Patient','Doctor') NOT NULL,
+    ->     user_id INT NOT NULL,
+    ->     password VARCHAR(255) NOT NULL,
+    ->     CONSTRAINT fk_patient_login FOREIGN KEY (user_id) REFERENCES patient(patient_id) ON DELETE CASCADE,
+    ->     CONSTRAINT fk_doctor_login FOREIGN KEY (user_id) REFERENCES doctor(doctor_id) ON DELETE CASCADE
+    -> );
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> create database sb;
+Query OK, 1 row affected (0.16 sec)
+
+mysql> use sb;
+Database changed
+mysql> CREATE TABLE Salary (
+    ->     ->     Salary_ID INT PRIMARY KEY,
+    ->     ->     Salary_Amount INT
+    ->     -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '->     Salary_ID INT PRIMARY KEY,
+    ->     Salary_Amount INT
+    -> )' at line 2
+mysql> CREATE TABLE Salary (
+    ->     Salary_ID INT PRIMARY KEY,
+    ->     Salary_Amount INT
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> SELECT 
+    ->     Salary_Amount,
+    ->     (
+    ->         SELECT COUNT(*)
+    ->         FROM Employee
+    ->         WHERE Department_ID IN (
+    ->             SELECT Department_ID
+    ->             FROM Department
+    ->             WHERE Salary_ID = S.Salary_ID
+    ->         )
+    ->     ) AS Employee_Count
+    -> FROM Salary S;
+ERROR 1146 (42S02): Table 'sb.employee' doesn't exist
+mysql> SELECT 
+    ->     Salary_Amount,
+    ->     (
+    ->         SELECT COUNT(*)
+    ->         FROM Employee
+    ->         WHERE Department_ID IN (
+    ->             SELECT Department_ID
+    ->             FROM Department
+    ->             WHERE Salary_ID = S.Salary_ID
+    ->         )
+    ->     ) AS Employee_Count
+    -> FROM Salary S
+    -> ORDER BY Salary_Amount DESC;
+ERROR 1146 (42S02): Table 'sb.employee' doesn't exist
+mysql> SELECT e.Employee_ID, e.Employee_Name
+    -> FROM Employee e
+    -> JOIN Department d ON e.Department_ID = d.Department_ID
+    -> JOIN Salary s ON d.Salary_ID = s.Salary_ID
+    -> WHERE s.Salary_Amount > (
+    ->     SELECT AVG(Salary_Amount)
+    ->     FROM Salary
+    -> );
+ERROR 1146 (42S02): Table 'sb.employee' doesn't exist
+mysql> SELECT e.Employee_ID, e.Employee_Name
+    -> FROM Employee e
+    -> JOIN Department d ON e.Department_ID = d.Department_ID
+    -> JOIN Salary s ON d.Salary_ID = s.Salary_ID
+    -> WHERE s.Salary_Amount <> (
+    ->     SELECT MIN(Salary_Amount)
+    ->     FROM Salary
+    -> );
+ERROR 1146 (42S02): Table 'sb.employee' doesn't exist
+mysql> create table iit_18;
+ERROR 2013 (HY000): Lost connection to MySQL server during query
+No connection. Trying to reconnect...
+Connection id:    46
+Current database: sb
+
+ERROR 4028 (HY000): A table must have at least one visible column.
+mysql> Terminal close -- exit!

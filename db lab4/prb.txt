@@ -1,0 +1,204 @@
+mysql> create database iit
+    -> ;
+ERROR 1007 (HY000): Can't create database 'iit'; database exists
+mysql> create database iit-14;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-14' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| ict_14batch        |
+| ict_b              |
+| ict_c              |
+| ict_d              |
+| ict_e              |
+| iit                |
+| information_schema |
+| m                  |
+| minu               |
+| mysql              |
+| performance_schema |
+| shanto             |
+| student            |
+| sys                |
++--------------------+
+15 rows in set (0.07 sec)
+
+mysql> CREATE DATABASE IIT-14;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-14' at line 1
+mysql> CREATE DATABASE IIT_14;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE DATABASE IIT_14;
+ERROR 1049 (42000): Unknown database 'database'
+mysql> USE IIT_14;
+Database changed
+mysql> USE ICT_E;
+Database changed
+mysql> DESC STUDENT;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| Student_ID     | int         | NO   | PRI | NULL    |       |
+| Student_Name   | varchar(50) | YES  |     | NULL    |       |
+| Hall_ID        | int         | YES  | MUL | NULL    |       |
+| STUDENT_HEIGHT | int         | YES  |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+4 rows in set (0.02 sec)
+
+mysql> DESC EMPLOYEE;
+ERROR 1146 (42S02): Table 'ict_e.employee' doesn't exist
+mysql> SELECT *FROM STUDENT;
++------------+--------------+---------+----------------+
+| Student_ID | Student_Name | Hall_ID | STUDENT_HEIGHT |
++------------+--------------+---------+----------------+
+|          1 | GH           |       1 |           NULL |
+|          2 | LK           |       2 |           NULL |
++------------+--------------+---------+----------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT AVG(STUDENT_ID) FROM STUDENT;
++-----------------+
+| AVG(STUDENT_ID) |
++-----------------+
+|          1.5000 |
++-----------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT COUNT(STUDENT_ID) FROM STUDENT;
++-------------------+
+| COUNT(STUDENT_ID) |
++-------------------+
+|                 2 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(STUDENT_ID) FROM STUDENT;
++-----------------+
+| SUM(STUDENT_ID) |
++-----------------+
+|               3 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(STUDENT_ID) FROM STUDENT;
++-----------------+
+| MAX(STUDENT_ID) |
++-----------------+
+|               2 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MIN(STUDENT_ID) FROM STUDENT;
++-----------------+
+| MIN(STUDENT_ID) |
++-----------------+
+|               1 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT AVG(STUDENT_ID) FROM STUDENT WHERE STUDENT_ID>=1;
++-----------------+
+| AVG(STUDENT_ID) |
++-----------------+
+|          1.5000 |
++-----------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT AVG(STUDENT_ID) FROM STUDENT WHERE STUDENT_ID>1;
++-----------------+
+| AVG(STUDENT_ID) |
++-----------------+
+|          2.0000 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(STUDENT_ID) FROM STUDENT WHERE STUDENT_ID>1;
++-------------------+
+| COUNT(STUDENT_ID) |
++-------------------+
+|                 1 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(STUDENT_ID) FROM STUDENT WHERE STUDENT_ID>2;
++-------------------+
+| COUNT(STUDENT_ID) |
++-------------------+
+|                 0 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT DROP FROEIGN KEY STUDENT_ID;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'KEY STUDENT_ID' at line 1
+mysql> ALTER TABLE STUDENT DROP FOREIGN KEY STUDENT_ID;
+ERROR 1091 (42000): Can't DROP 'STUDENT_ID'; check that column/key exists
+mysql> UPDATE STUDENT SET STUDENT_ID=5 WHERE STUDENT_ID=1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT COUNT(DISTINCT STUDENT_ID) FROM STUDENT;
++----------------------------+
+| COUNT(DISTINCT STUDENT_ID) |
++----------------------------+
+|                          2 |
++----------------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT STUDENT_ID,COUNT(HALL_ID) FROM STUDENT GROUP BY STUDENT_ID;
++------------+----------------+
+| STUDENT_ID | COUNT(HALL_ID) |
++------------+----------------+
+|          2 |              1 |
+|          5 |              1 |
++------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT STUDENT_ID,COUNT(HALL_ID) FROM STUDENT WHERE HALL_ID>1 GROUP BY STUDENT_ID;
++------------+----------------+
+| STUDENT_ID | COUNT(HALL_ID) |
++------------+----------------+
+|          2 |              1 |
++------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT STUDENT_NAME,COUNT)HALL_ID) FROM STUDENT GROUP BY STUDENT_NAME ORDER BY STUDENT_NAME ASC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')HALL_ID) FROM STUDENT GROUP BY STUDENT_NAME ORDER BY STUDENT_NAME ASC' at line 1
+mysql> SELECT STUDENT_NAME, COUNT(HALL_ID) 
+    -> FROM STUDENT 
+    -> GROUP BY STUDENT_NAME 
+    -> ORDER BY STUDENT_NAME ASC;
++--------------+----------------+
+| STUDENT_NAME | COUNT(HALL_ID) |
++--------------+----------------+
+| GH           |              1 |
+| LK           |              1 |
++--------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT STUDENT_NAME, COUNT(HALL_ID) 
+    -> FROM STUDENT 
+    -> GROUP BY STUDENT_NAME 
+    -> ORDER BY STUDENT_NAME ASC;
++--------------+----------------+
+| STUDENT_NAME | COUNT(HALL_ID) |
++--------------+----------------+
+| GH           |              1 |
+| LK           |              1 |
++--------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT STUDENT_NAME, COUNT(HALL_ID) 
+    -> FROM STUDENT 
+    -> GROUP BY STUDENT_NAME 
+    -> ORDER BY STUDENT_NAME DESC;
++--------------+----------------+
+| STUDENT_NAME | COUNT(HALL_ID) |
++--------------+----------------+
+| LK           |              1 |
+| GH           |              1 |
++--------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> Terminal close -- exit!

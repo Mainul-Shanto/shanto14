@@ -1,0 +1,1043 @@
+mysql> create database prottassa_vi;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> use prottassa vi;
+ERROR 1049 (42000): Unknown database 'prottassa'
+mysql> use prottassa_vi;
+Database changed
+mysql> CREATE TABLE Employee (
+    ->     Employee_ID INT NOT NULL,
+    ->     Employee_Code VARCHAR(20),
+    ->     Employee_Name VARCHAR(100),
+    ->     Department_ID INT,
+    ->     Branch_ID INT
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE Department (
+    ->     Department_ID INT UNIQUE,
+    ->     Department_Code VARCHAR(20),
+    ->     Department_Name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> CREATE TABLE Branch (
+    ->     Branch_ID INT PRIMARY KEY,
+    ->     Branch_Code VARCHAR(20),
+    ->     Branch_Name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Course (
+    ->     Course_ID INT,
+    ->     Course_Code VARCHAR(20),
+    ->     Course_Name VARCHAR(100),
+    ->     PRIMARY KEY (Course_ID, Course_Code)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Customer (
+    ->     Customer_ID INT PRIMARY KEY,
+    ->     Customer_Code VARCHAR(20),
+    ->     Customer_Name VARCHAR(100),
+    ->     Branch_ID INT,
+    ->     FOREIGN KEY (Branch_ID) REFERENCES Branch(Branch_ID)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> select *from customer;
+Empty set (0.01 sec)
+
+mysql> INSERT INTO Branch (Branch_ID, Branch_Code, Branch_Name)
+    -> VALUES (1, 'BR001', 'Main Branch');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Department (Department_ID, Department_Code, Department_Name)
+    -> VALUES (10, 'DEP01', 'Human Resources');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Employee (Employee_ID, Employee_Code, Employee_Name, Department_ID, Branch_ID)
+    -> VALUES (101, 'EMP001', 'John Doe', 10, 1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Course (Course_ID, Course_Code, Course_Name)
+    -> VALUES (1001, 'CS101', 'Database Systems');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Customer (Customer_ID, Customer_Code, Customer_Name, Branch_ID)
+    -> VALUES (201, 'CUST01', 'ABC Corporation', 1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from employee;
++-------------+---------------+---------------+---------------+-----------+
+| Employee_ID | Employee_Code | Employee_Name | Department_ID | Branch_ID |
++-------------+---------------+---------------+---------------+-----------+
+|         101 | EMP001        | John Doe      |            10 |         1 |
++-------------+---------------+---------------+---------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> select *from branch;
++-----------+-------------+-------------+
+| Branch_ID | Branch_Code | Branch_Name |
++-----------+-------------+-------------+
+|         1 | BR001       | Main Branch |
++-----------+-------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> select *from customer;
++-------------+---------------+-----------------+-----------+
+| Customer_ID | Customer_Code | Customer_Name   | Branch_ID |
++-------------+---------------+-----------------+-----------+
+|         201 | CUST01        | ABC Corporation |         1 |
++-------------+---------------+-----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> select *from course;
++-----------+-------------+------------------+
+| Course_ID | Course_Code | Course_Name      |
++-----------+-------------+------------------+
+|      1001 | CS101       | Database Systems |
++-----------+-------------+------------------+
+1 row in set (0.00 sec)
+
+mysql> select *from department;
++---------------+-----------------+-----------------+
+| Department_ID | Department_Code | Department_Name |
++---------------+-----------------+-----------------+
+|            10 | DEP01           | Human Resources |
++---------------+-----------------+-----------------+
+1 row in set (0.00 sec)
+
+mysql> drop table employee;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> drop table table department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table department' at line 1
+mysql> drop table department;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Employee (
+    ->     Employee_ID INT,
+    ->     Employee_Code VARCHAR(20),
+    ->     Employee_Name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO Employee (Employee_ID, Employee_Code, Employee_Name)
+    -> VALUES
+    -> (1, 'EMP001', 'Mina'),
+    -> (2, 'EMP002', 'Raju'),
+    -> (3, 'EMP003', 'Sita');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> UPDATE Employee
+    -> SET Employee_Name = 'Tina'
+    -> WHERE Employee_ID = 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> 
+mysql> UPDATE Employee
+    -> SET Employee_Name = 'Rohan'
+    -> WHERE Employee_ID = 2;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> 
+mysql> UPDATE Employee
+    -> SET Employee_Name = 'Anika'
+    -> WHERE Employee_ID = 3;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from employee;
++-------------+---------------+---------------+
+| Employee_ID | Employee_Code | Employee_Name |
++-------------+---------------+---------------+
+|           1 | EMP001        | Tina          |
+|           2 | EMP002        | Rohan         |
+|           3 | EMP003        | Anika         |
++-------------+---------------+---------------+
+3 rows in set (0.00 sec)
+
+mysql> drop table employee;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Department (
+    ->     Department_ID INT,
+    ->     Department_Code VARCHAR(20),
+    ->     Department_Name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO Department (Department_ID, Department_Code, Department_Name)
+    -> VALUES
+    -> (1, 'DEP001', 'Human Resources'),
+    -> (2, 'DEP002', 'Finance'),
+    -> (3, 'DEP003', 'Marketing');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> TRUNCATE TABLE Department;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> drop table department;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Hall (
+    ->     Hall_ID INT,
+    ->     Hall_Name VARCHAR(100),
+    ->     Hall_Location VARCHAR(100),
+    ->     Hall_Capacity INT
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE Course (
+    ->     Course_ID INT,
+    ->     Course_Name VARCHAR(100),
+    ->     Course_Code VARCHAR(20),
+    ->     Course_Description VARCHAR(255)
+    -> );
+ERROR 1050 (42S01): Table 'course' already exists
+mysql> drop table course
+    -> drop table course;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'drop table course' at line 2
+mysql> drop table course;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Course (
+    ->     Course_ID INT,
+    ->     Course_Name VARCHAR(100),
+    ->     Course_Code VARCHAR(20),
+    ->     Course_Description VARCHAR(255)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE Student (
+    ->     Student_ID INT,
+    ->     Student_Name VARCHAR(100),
+    ->     Student_Age INT,
+    ->     Student_Email VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> ALTER TABLE Hall
+    -> DROP COLUMN Hall_Location;
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> ALTER TABLE Hall
+    -> DROP COLUMN Hall_Capacity;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Course
+    -> DROP COLUMN Course_Code;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> ALTER TABLE Course
+    -> DROP COLUMN Course_Description;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Student
+    -> ADD CONSTRAINT PK_Student PRIMARY KEY (Student_ID);
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Course
+    -> ADD CONSTRAINT PK_Course PRIMARY KEY (Course_ID);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Hall
+    -> ADD CONSTRAINT PK_Hall PRIMARY KEY (Hall_ID);
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Student
+    -> ADD Course_ID INT,
+    -> ADD Hall_ID INT;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> ALTER TABLE Student
+    -> ADD CONSTRAINT FK_Student_Course FOREIGN KEY (Course_ID) REFERENCES Course(Course_ID);
+Query OK, 0 rows affected (0.10 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> ALTER TABLE Student
+    -> ADD CONSTRAINT FK_Student_Hall FOREIGN KEY (Hall_ID) REFERENCES Hall(Hall_ID);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Hall
+    -> ADD Hall_Clearance INT;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Hall
+    -> ALTER COLUMN Hall_Clearance SET DEFAULT 1;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Student
+    -> RENAME TO Student_Info;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> ALTER TABLE Course
+    -> RENAME COLUMN Course_Name TO Course_Title;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Hall
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> 
+mysql> ALTER TABLE Hall
+    -> ADD PRIMARY KEY (Hall_ID, Hall_Name);
+ERROR 1068 (42000): Multiple primary key defined
+mysql> ALTER TABLE Course
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> 
+mysql> ALTER TABLE Course
+    -> ADD PRIMARY KEY (Course_ID, Course_Title);
+ERROR 1068 (42000): Multiple primary key defined
+mysql> ALTER TABLE Student_Info
+    -> DROP PRIMARY KEY;
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> ALTER TABLE Student_Info
+    -> ADD PRIMARY KEY (Student_ID, Course_ID, Hall_ID);
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from hall
+    -> ;
+Empty set (0.00 sec)
+
+mysql> ALTER TABLE Hall
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> ALTER TABLE Course
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> ALTER TABLE Student_Info
+    -> DROP PRIMARY KEY;
+Query OK, 0 rows affected (0.10 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Student_Info DROP PRIMARY KEY;
+ERROR 1091 (42000): Can't DROP 'PRIMARY'; check that column/key exists
+mysql> ALTER TABLE Course DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> ALTER TABLE Hall DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> drop table student,hall,course;
+ERROR 1051 (42S02): Unknown table 'prottassa_vi.student'
+mysql> drop table studen;
+ERROR 1051 (42S02): Unknown table 'prottassa_vi.studen'
+mysql> drop table student;
+ERROR 1051 (42S02): Unknown table 'prottassa_vi.student'
+mysql> drop table hall;
+ERROR 3730 (HY000): Cannot drop table 'hall' referenced by a foreign key constraint 'FK_Student_Hall' on table 'student_info'.
+mysql> use iit;
+Database changed
+mysql> create database mino1;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use mino1;
+Database changed
+mysql> create table Student (
+    ->     Student_ID int,
+    ->     Student_Name varchar(100),
+    ->     Student_Age int,
+    ->     Address varchar(200)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> 
+mysql> insert into Student (Student_ID, Student_Name, Student_Age, Address) values
+    -> (1, 'Shahriar Islam', 20, 'street 1'),
+    -> (2, 'Torun Roy', 21, 'street 2'),
+    -> (3, 'Shanto', 22, 'street 3');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> create table Hall (
+    ->     Hall_ID int,
+    ->     Hall_Name varchar(100),
+    ->     Hall_Location varchar(100),
+    ->     Hall_Capacity int
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into Hall (Hall_ID, Hall_Name, Hall_Location, Hall_Capacity) values
+    -> (1, 'rth hall', 'building a', 200),
+    -> (2, 'sbh hall', 'building b', 150),
+    -> (3, 'rjh hall', 'building c', 100);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> create table Course (
+    ->     Course_ID int,
+    ->     Course_Name varchar(100),
+    ->     Course_Duration int,
+    ->     Course_Fee int
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into Course (Course_ID, Course_Name, Course_Duration, Course_Fee) values
+    -> (101, 'computer science', 4, 50000),
+    -> (102, 'business management', 3, 45000),
+    -> (103, 'data analytics', 2, 40000);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> alter table Hall drop column Hall_Location;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Hall drop column Hall_Capacity;
+Query OK, 0 rows affected (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Course drop column Course_Duration;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Course drop column Course_Fee;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Student add constraint pk_student primary key (Student_ID);
+Query OK, 0 rows affected (0.10 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Course add constraint pk_course primary key (Course_ID);
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Hall add constraint pk_hall primary key (Hall_ID);
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Student add Course_ID int;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Student add Hall_ID int;
+Query OK, 0 rows affected (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table Student add constraint fk_student_course foreign key (Course_ID) references Course(Course_ID);
+Query OK, 3 rows affected (0.06 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> alter table Student add constraint fk_student_hall foreign key (Hall_ID) references Hall(Hall_ID);
+Query OK, 3 rows affected (0.06 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> alter table Student add Course_ID int;
+ERROR 1060 (42S21): Duplicate column name 'Course_ID'
+mysql> alter table Student add Hall_ID int;
+ERROR 1060 (42S21): Duplicate column name 'Hall_ID'
+mysql> alter table Student add constraint fk_student_course foreign key (Course_ID) references Course(Course_ID);
+ERROR 1826 (HY000): Duplicate foreign key constraint name 'fk_student_course'
+mysql> alter table Student add constraint fk_student_hall foreign key (Hall_ID) references Hall(Hall_ID);
+ERROR 1826 (HY000): Duplicate foreign key constraint name 'fk_student_hall'
+mysql> drop table hall;
+ERROR 3730 (HY000): Cannot drop table 'hall' referenced by a foreign key constraint 'fk_student_hall' on table 'student'.
+mysql> create database hama;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use hama;
+Database changed
+mysql> CREATE TABLE Hall (
+    ->     Hall_ID INT,
+    ->     Hall_Name VARCHAR(100),
+    ->     Hall_Location VARCHAR(100),
+    ->     Hall_Capacity INT,
+    ->     Hall_Manager VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Course (
+    ->     Course_ID INT,
+    ->     Course_Name VARCHAR(100),
+    ->     Course_Description TEXT,
+    ->     Course_Duration INT
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Student (
+    ->     Student_ID INT,
+    ->     Student_Name VARCHAR(100),
+    ->     Age INT,
+    ->     Gender VARCHAR(10)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO Hall (Hall_ID, Hall_Name, Hall_Location, Hall_Capacity, Hall_Manager)
+    -> VALUES
+    -> (1, 'Maple Hall', 'North Campus', 200, 'Mr. Smith'),
+    -> (2, 'Oak Hall', 'South Campus', 150, 'Ms. Johnson'),
+    -> (3, 'Pine Hall', 'East Campus', 100, 'Dr. Brown');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Course (Course_ID, Course_Name, Course_Description, Course_Duration)
+    -> VALUES
+    -> (101, 'Mathematics', 'Basic to Advanced Math', 6),
+    -> (102, 'Physics', 'Fundamentals of Physics', 5),
+    -> (103, 'Chemistry', 'Intro to Chemistry', 4);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Student (Student_ID, Student_Name, Age, Gender)
+    -> VALUES
+    -> (1001, 'Alice', 20, 'Female'),
+    -> (1002, 'Bob', 21, 'Male'),
+    -> (1003, 'Charlie', 19, 'Male');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Hall
+    -> DROP COLUMN IF EXISTS Hall_Location,
+    -> DROP COLUMN IF EXISTS Hall_Capacity,
+    -> DROP COLUMN IF EXISTS Hall_Manager;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IF EXISTS Hall_Location,
+DROP COLUMN IF EXISTS Hall_Capacity,
+DROP COLUMN IF EXI' at line 2
+mysql> ALTER TABLE Hall
+    -> DROP COLUMN IF EXISTS Hall_Location,
+    -> DROP COLUMN IF EXISTS Hall_Capacity,
+    -> DROP COLUMN IF EXISTS Hall_Manager;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IF EXISTS Hall_Location,
+DROP COLUMN IF EXISTS Hall_Capacity,
+DROP COLUMN IF EXI' at line 2
+mysql> ALTER TABLE Hall
+    -> DROP COLUMN Hall_Location,
+    -> DROP COLUMN Hall_Capacity,
+    -> DROP COLUMN Hall_Manager;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from hall;
++---------+------------+
+| Hall_ID | Hall_Name  |
++---------+------------+
+|       1 | Maple Hall |
+|       2 | Oak Hall   |
+|       3 | Pine Hall  |
++---------+------------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Course
+    -> DROP COLUMN Course_Description,
+    -> DROP COLUMN Course_Duration;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from course;
++-----------+-------------+
+| Course_ID | Course_Name |
++-----------+-------------+
+|       101 | Mathematics |
+|       102 | Physics     |
+|       103 | Chemistry   |
++-----------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Student
+    -> ADD CONSTRAINT PK_Student PRIMARY KEY (Student_ID);
+Query OK, 0 rows affected (0.10 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from student;
++------------+--------------+------+--------+
+| Student_ID | Student_Name | Age  | Gender |
++------------+--------------+------+--------+
+|       1001 | Alice        |   20 | Female |
+|       1002 | Bob          |   21 | Male   |
+|       1003 | Charlie      |   19 | Male   |
++------------+--------------+------+--------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Course
+    -> ADD CONSTRAINT PK_Course PRIMARY KEY (Course_ID);
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from course;
++-----------+-------------+
+| Course_ID | Course_Name |
++-----------+-------------+
+|       101 | Mathematics |
+|       102 | Physics     |
+|       103 | Chemistry   |
++-----------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Hall
+    -> ADD CONSTRAINT PK_Hall PRIMARY KEY (Hall_ID);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from hall;
++---------+------------+
+| Hall_ID | Hall_Name  |
++---------+------------+
+|       1 | Maple Hall |
+|       2 | Oak Hall   |
+|       3 | Pine Hall  |
++---------+------------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Student
+    -> ADD COLUMN Course_ID INT,
+    -> ADD COLUMN Hall_ID INT,
+    -> ADD CONSTRAINT FK_Student_Course FOREIGN KEY (Course_ID) REFERENCES Course(Course_ID),
+    -> ADD CONSTRAINT FK_Student_Hall FOREIGN KEY (Hall_ID) REFERENCES Hall(Hall_ID);
+Query OK, 3 rows affected (0.09 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select *from student;
++------------+--------------+------+--------+-----------+---------+
+| Student_ID | Student_Name | Age  | Gender | Course_ID | Hall_ID |
++------------+--------------+------+--------+-----------+---------+
+|       1001 | Alice        |   20 | Female |      NULL |    NULL |
+|       1002 | Bob          |   21 | Male   |      NULL |    NULL |
+|       1003 | Charlie      |   19 | Male   |      NULL |    NULL |
++------------+--------------+------+--------+-----------+---------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Hall
+    -> ADD COLUMN Hall_Clearance TINYINT;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from hall;
++---------+------------+----------------+
+| Hall_ID | Hall_Name  | Hall_Clearance |
++---------+------------+----------------+
+|       1 | Maple Hall |           NULL |
+|       2 | Oak Hall   |           NULL |
+|       3 | Pine Hall  |           NULL |
++---------+------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Hall
+    -> ALTER COLUMN Hall_Clearance SET DEFAULT 1;
+Query OK, 0 rows affected (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from hall;
++---------+------------+----------------+
+| Hall_ID | Hall_Name  | Hall_Clearance |
++---------+------------+----------------+
+|       1 | Maple Hall |           NULL |
+|       2 | Oak Hall   |           NULL |
+|       3 | Pine Hall  |           NULL |
++---------+------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> RENAME TABLE Student TO Student_Info;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> select *from student_info;
++------------+--------------+------+--------+-----------+---------+
+| Student_ID | Student_Name | Age  | Gender | Course_ID | Hall_ID |
++------------+--------------+------+--------+-----------+---------+
+|       1001 | Alice        |   20 | Female |      NULL |    NULL |
+|       1002 | Bob          |   21 | Male   |      NULL |    NULL |
+|       1003 | Charlie      |   19 | Male   |      NULL |    NULL |
++------------+--------------+------+--------+-----------+---------+
+3 rows in set (0.01 sec)
+
+mysql> ALTER TABLE Course
+    -> CHANGE COLUMN Course_Name Name VARCHAR(100);
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from course;
++-----------+-------------+
+| Course_ID | Name        |
++-----------+-------------+
+|       101 | Mathematics |
+|       102 | Physics     |
+|       103 | Chemistry   |
++-----------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Student_Info
+    -> DROP PRIMARY KEY;
+Query OK, 3 rows affected (0.08 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> ALTER TABLE Course
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> 
+mysql> ALTER TABLE Hall
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> ALTER TABLE Course
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> ALTER TABLE Hall
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> ALTER TABLE Student_Info
+    -> ADD PRIMARY KEY (Student_ID, Course_ID);
+ERROR 1138 (22004): Invalid use of NULL value
+mysql> 
+mysql> ALTER TABLE Course
+    -> ADD PRIMARY KEY (Course_ID, Name);
+ERROR 1068 (42000): Multiple primary key defined
+mysql> 
+mysql> ALTER TABLE Hall
+    -> ADD PRIMARY KEY (Hall_ID, Hall_Name);
+ERROR 1068 (42000): Multiple primary key defined
+mysql> ALTER TABLE Student_Info
+    -> DROP PRIMARY KEY;
+ERROR 1091 (42000): Can't DROP 'PRIMARY'; check that column/key exists
+mysql> 
+mysql> ALTER TABLE Course
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> 
+mysql> ALTER TABLE Hall
+    -> DROP PRIMARY KEY;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> ALTER TABLE Student_Info
+    -> DROP FOREIGN KEY FK_Student_Course,
+    -> DROP FOREIGN KEY FK_Student_Hall;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from student_info;
++------------+--------------+------+--------+-----------+---------+
+| Student_ID | Student_Name | Age  | Gender | Course_ID | Hall_ID |
++------------+--------------+------+--------+-----------+---------+
+|       1001 | Alice        |   20 | Female |      NULL |    NULL |
+|       1002 | Bob          |   21 | Male   |      NULL |    NULL |
+|       1003 | Charlie      |   19 | Male   |      NULL |    NULL |
++------------+--------------+------+--------+-----------+---------+
+3 rows in set (0.00 sec)
+
+mysql> create database hino;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use hino;
+Database changed
+mysql> CREATE TABLE Department (
+    ->     Department_ID INT PRIMARY KEY,
+    ->     Department_Code VARCHAR(50) NOT NULL,
+    ->     Department_Name VARCHAR(100) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE Branch (
+    ->     Branch_ID INT PRIMARY KEY,
+    ->     Branch_Code VARCHAR(50) NOT NULL,
+    ->     Branch_Name VARCHAR(100) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE Employee (
+    ->     Employee_ID INT PRIMARY KEY,
+    ->     Employee_Code VARCHAR(50) NOT NULL,
+    ->     Employee_Name VARCHAR(100) NOT NULL,
+    ->     Department_ID INT,
+    ->     Branch_ID INT,
+    ->     -- Foreign key constraints
+    ->     CONSTRAINT fk_department
+    ->         FOREIGN KEY (Department_ID) REFERENCES Department(Department_ID),
+    ->     CONSTRAINT fk_branch
+    ->         FOREIGN KEY (Branch_ID) REFERENCES Branch(Branch_ID)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO Department (Department_ID, Department_Code, Department_Name) VALUES
+    -> (1, 'HR', 'Human Resources'),
+    -> (2, 'FIN', 'Finance'),
+    -> (3, 'IT', 'Information Technology');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Branch (Branch_ID, Branch_Code, Branch_Name) VALUES
+    -> (1, 'NYC', 'New York City Branch'),
+    -> (2, 'LA', 'Los Angeles Branch'),
+    -> (3, 'CHI', 'Chicago Branch');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Employee (Employee_ID, Employee_Code, Employee_Name, Department_ID, Branch_ID) VALUES
+    -> (1, 'E001', 'Alice Johnson', 1, 1),
+    -> (2, 'E002', 'Bob Smith', 2, 2),
+    -> (3, 'E003', 'Charlie Brown', 3, 3),
+    -> (4, 'E004', 'Diana Prince', 1, 2),
+    -> (5, 'E005', 'Ethan Hunt', 2, 1);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select *from employee;
++-------------+---------------+---------------+---------------+-----------+
+| Employee_ID | Employee_Code | Employee_Name | Department_ID | Branch_ID |
++-------------+---------------+---------------+---------------+-----------+
+|           1 | E001          | Alice Johnson |             1 |         1 |
+|           2 | E002          | Bob Smith     |             2 |         2 |
+|           3 | E003          | Charlie Brown |             3 |         3 |
+|           4 | E004          | Diana Prince  |             1 |         2 |
+|           5 | E005          | Ethan Hunt    |             2 |         1 |
++-------------+---------------+---------------+---------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select *from branch;
++-----------+-------------+----------------------+
+| Branch_ID | Branch_Code | Branch_Name          |
++-----------+-------------+----------------------+
+|         1 | NYC         | New York City Branch |
+|         2 | LA          | Los Angeles Branch   |
+|         3 | CHI         | Chicago Branch       |
++-----------+-------------+----------------------+
+3 rows in set (0.00 sec)
+
+mysql> select *from department;
++---------------+-----------------+------------------------+
+| Department_ID | Department_Code | Department_Name        |
++---------------+-----------------+------------------------+
+|             1 | HR              | Human Resources        |
+|             2 | FIN             | Finance                |
+|             3 | IT              | Information Technology |
++---------------+-----------------+------------------------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Employee
+    -> ADD CONSTRAINT fk_employee_department
+    -> FOREIGN KEY (Department_ID)
+    -> REFERENCES Department(Department_ID);
+Query OK, 5 rows affected (0.10 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Employee
+    -> ADD CONSTRAINT fk_employee_branch
+    -> FOREIGN KEY (Branch_ID)
+    -> REFERENCES Branch(Branch_ID);
+Query OK, 5 rows affected (0.10 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select *from employee;
++-------------+---------------+---------------+---------------+-----------+
+| Employee_ID | Employee_Code | Employee_Name | Department_ID | Branch_ID |
++-------------+---------------+---------------+---------------+-----------+
+|           1 | E001          | Alice Johnson |             1 |         1 |
+|           2 | E002          | Bob Smith     |             2 |         2 |
+|           3 | E003          | Charlie Brown |             3 |         3 |
+|           4 | E004          | Diana Prince  |             1 |         2 |
+|           5 | E005          | Ethan Hunt    |             2 |         1 |
++-------------+---------------+---------------+---------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Employee
+    -> DROP CONSTRAINT fk_employee_department;
+Query OK, 0 rows affected (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> ALTER TABLE Employee
+    -> DROP CONSTRAINT fk_employee_branch;
+Query OK, 0 rows affected (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from employee;
++-------------+---------------+---------------+---------------+-----------+
+| Employee_ID | Employee_Code | Employee_Name | Department_ID | Branch_ID |
++-------------+---------------+---------------+---------------+-----------+
+|           1 | E001          | Alice Johnson |             1 |         1 |
+|           2 | E002          | Bob Smith     |             2 |         2 |
+|           3 | E003          | Charlie Brown |             3 |         3 |
+|           4 | E004          | Diana Prince  |             1 |         2 |
+|           5 | E005          | Ethan Hunt    |             2 |         1 |
++-------------+---------------+---------------+---------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Employee;
++-------------+---------------+---------------+---------------+-----------+
+| Employee_ID | Employee_Code | Employee_Name | Department_ID | Branch_ID |
++-------------+---------------+---------------+---------------+-----------+
+|           1 | E001          | Alice Johnson |             1 |         1 |
+|           2 | E002          | Bob Smith     |             2 |         2 |
+|           3 | E003          | Charlie Brown |             3 |         3 |
+|           4 | E004          | Diana Prince  |             1 |         2 |
+|           5 | E005          | Ethan Hunt    |             2 |         1 |
++-------------+---------------+---------------+---------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT Employee_Name, Employee_Code FROM Employee;
++---------------+---------------+
+| Employee_Name | Employee_Code |
++---------------+---------------+
+| Alice Johnson | E001          |
+| Bob Smith     | E002          |
+| Charlie Brown | E003          |
+| Diana Prince  | E004          |
+| Ethan Hunt    | E005          |
++---------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT Employee_Name, Department_ID FROM Employee WHERE Department_ID = 1;
++---------------+---------------+
+| Employee_Name | Department_ID |
++---------------+---------------+
+| Alice Johnson |             1 |
+| Diana Prince  |             1 |
++---------------+---------------+
+2 rows in set (0.01 sec)
+
+mysql> 
+mysql> SELECT Employee_Name, Branch_ID FROM Employee WHERE Branch_ID = 2;
++---------------+-----------+
+| Employee_Name | Branch_ID |
++---------------+-----------+
+| Bob Smith     |         2 |
+| Diana Prince  |         2 |
++---------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT e.Employee_Name, d.Department_Name
+    -> FROM Employee e
+    -> JOIN Department d ON e.Department_ID = d.Department_ID;
++---------------+------------------------+
+| Employee_Name | Department_Name        |
++---------------+------------------------+
+| Alice Johnson | Human Resources        |
+| Diana Prince  | Human Resources        |
+| Bob Smith     | Finance                |
+| Ethan Hunt    | Finance                |
+| Charlie Brown | Information Technology |
++---------------+------------------------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT e.Employee_Name, b.Branch_Name
+    -> FROM Employee e
+    -> JOIN Branch b ON e.Branch_ID = b.Branch_ID;
++---------------+----------------------+
+| Employee_Name | Branch_Name          |
++---------------+----------------------+
+| Alice Johnson | New York City Branch |
+| Ethan Hunt    | New York City Branch |
+| Bob Smith     | Los Angeles Branch   |
+| Diana Prince  | Los Angeles Branch   |
+| Charlie Brown | Chicago Branch       |
++---------------+----------------------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT e.Employee_Name, e.Employee_Code, d.Department_Name, b.Branch_Name
+    -> FROM Employee e
+    -> JOIN Department d ON e.Department_ID = d.Department_ID
+    -> JOIN Branch b ON e.Branch_ID = b.Branch_ID;
++---------------+---------------+------------------------+----------------------+
+| Employee_Name | Employee_Code | Department_Name        | Branch_Name          |
++---------------+---------------+------------------------+----------------------+
+| Alice Johnson | E001          | Human Resources        | New York City Branch |
+| Diana Prince  | E004          | Human Resources        | Los Angeles Branch   |
+| Bob Smith     | E002          | Finance                | Los Angeles Branch   |
+| Ethan Hunt    | E005          | Finance                | New York City Branch |
+| Charlie Brown | E003          | Information Technology | Chicago Branch       |
++---------------+---------------+------------------------+----------------------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT d.Department_Name, COUNT(e.Employee_ID) AS Employee_Count
+    -> FROM Department d
+    -> LEFT JOIN Employee e ON d.Department_ID = e.Department_ID
+    -> GROUP BY d.Department_Name;
++------------------------+----------------+
+| Department_Name        | Employee_Count |
++------------------------+----------------+
+| Human Resources        |              2 |
+| Finance                |              2 |
+| Information Technology |              1 |
++------------------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT b.Branch_Name, COUNT(e.Employee_ID) AS Employee_Count
+    -> FROM Branch b
+    -> LEFT JOIN Employee e ON b.Branch_ID = e.Branch_ID
+    -> GROUP BY b.Branch_Name;
++----------------------+----------------+
+| Branch_Name          | Employee_Count |
++----------------------+----------------+
+| New York City Branch |              2 |
+| Los Angeles Branch   |              2 |
+| Chicago Branch       |              1 |
++----------------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT Employee_Name, Employee_Code FROM Employee ORDER BY Employee_Name ASC;
++---------------+---------------+
+| Employee_Name | Employee_Code |
++---------------+---------------+
+| Alice Johnson | E001          |
+| Bob Smith     | E002          |
+| Charlie Brown | E003          |
+| Diana Prince  | E004          |
+| Ethan Hunt    | E005          |
++---------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT e.Employee_Name, d.Department_Name, b.Branch_Name
+    -> FROM Employee e
+    -> JOIN Department d ON e.Department_ID = d.Department_ID
+    -> JOIN Branch b ON e.Branch_ID = b.Branch_ID
+    -> ORDER BY d.Department_Name, b.Branch_Name;
++---------------+------------------------+----------------------+
+| Employee_Name | Department_Name        | Branch_Name          |
++---------------+------------------------+----------------------+
+| Bob Smith     | Finance                | Los Angeles Branch   |
+| Ethan Hunt    | Finance                | New York City Branch |
+| Diana Prince  | Human Resources        | Los Angeles Branch   |
+| Alice Johnson | Human Resources        | New York City Branch |
+| Charlie Brown | Information Technology | Chicago Branch       |
++---------------+------------------------+----------------------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT Employee_Name, Employee_Code FROM Employee WHERE Employee_Name LIKE 'A%';
++---------------+---------------+
+| Employee_Name | Employee_Code |
++---------------+---------------+
+| Alice Johnson | E001          |
++---------------+---------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> SELECT COUNT(*) AS Total_Employees FROM Employee;
++-----------------+
+| Total_Employees |
++-----------------+
+|               5 |
++-----------------+
+1 row in set (0.00 sec)
+

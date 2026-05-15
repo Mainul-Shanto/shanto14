@@ -1,0 +1,1693 @@
+mysql> create database hena;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use hena;
+Database changed
+mysql> create table employee(
+    -> emp_id int not null,emp_code int,emp_name varchar(20),department_id int,branch_id int);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into employee(emp_id int not null,emp_code int,emp_name varchar(20),department_id int,branch_id int)
+    -> (2,23,'rimon',4,56);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'int not null,emp_code int,emp_name varchar(20),department_id int,branch_id int)
+' at line 1
+mysql> insert into employee(emp_id int not null,emp_code int,emp_name varchar(20),department_id int,branch_id int)
+    -> values(2,23,'rimon',4,56);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'int not null,emp_code int,emp_name varchar(20),department_id int,branch_id int)
+' at line 1
+mysql> insert into employee(emp_id ,emp_code,emp_name,department_id,branch_id)
+    -> values(2,23,'rimon',4,56);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select *from employee;
++--------+----------+----------+---------------+-----------+
+| emp_id | emp_code | emp_name | department_id | branch_id |
++--------+----------+----------+---------------+-----------+
+|      2 |       23 | rimon    |             4 |        56 |
++--------+----------+----------+---------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> create table department(dept_id int primary key,dept_name varchar(10),dept_code int unique);
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> insert into department(dept_id,dept_name,dept_code);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> insert into department(dept_id,dept_name,dept_code)
+    -> values(1,'eee',1),(2,'me',2);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> slect *from department; 
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'slect *from department' at line 1
+mysql> select *from department; 
++---------+-----------+-----------+
+| dept_id | dept_name | dept_code |
++---------+-----------+-----------+
+|       1 | eee       |         1 |
+|       2 | me        |         2 |
++---------+-----------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> insert into department(dept_id,dept_name,dept_code)
+    -> values(3,'eee',1);
+ERROR 1062 (23000): Duplicate entry '1' for key 'department.dept_code'
+mysql> insert into department(dept_id,dept_name,dept_code)
+    -> values(1,'eee',8);
+ERROR 1062 (23000): Duplicate entry '1' for key 'department.PRIMARY'
+mysql> drop table employee;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> create table employee(emp_id int primary key,emp_code int,dept_id int,foreign key(dept_id)references department(dept_id));
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> insert into employee(emp_id,emp_code,dept_id)
+    -> values(1,2,1),(2,2,5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`hena`.`employee`, CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`dept_id`) REFERENCES `department` (`dept_id`))
+mysql> insert into employee(emp_id,emp_code,dept_id)
+    -> values(1,2,1),(2,2,2);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select *from employee;
++--------+----------+---------+
+| emp_id | emp_code | dept_id |
++--------+----------+---------+
+|      1 |        2 |       1 |
+|      2 |        2 |       2 |
++--------+----------+---------+
+2 rows in set (0.00 sec)
+
+mysql> cretate table hall(id int primary key,cod eint primary key);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'cretate table hall(id int primary key,cod eint primary key)' at line 1
+mysql> cretate table hall(id int primary key,code int primary key);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'cretate table hall(id int primary key,code int primary key)' at line 1
+mysql> CREATE TABLE hall (
+    ->     id INT,
+    ->     code INT,
+    ->     PRIMARY KEY (id, code)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert into hall(id,code)
+    -> values(1,2),(2,3);
+Query OK, 2 rows affected (0.03 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select *from hall;
++----+------+
+| id | code |
++----+------+
+|  1 |    2 |
+|  2 |    3 |
++----+------+
+2 rows in set (0.00 sec)
+
+mysql> insert into hall(id,code)
+    -> values(4,5),(5,4);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> insert into hall(id,code)
+    -> values(6,6);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from hall;
++----+------+
+| id | code |
++----+------+
+|  1 |    2 |
+|  2 |    3 |
+|  4 |    5 |
+|  5 |    4 |
+|  6 |    6 |
++----+------+
+5 rows in set (0.00 sec)
+
+mysql> insert into hall(id,code)
+    -> values(1,7);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from hall;
++----+------+
+| id | code |
++----+------+
+|  1 |    2 |
+|  1 |    7 |
+|  2 |    3 |
+|  4 |    5 |
+|  5 |    4 |
+|  6 |    6 |
++----+------+
+6 rows in set (0.00 sec)
+
+mysql> insert into hall(id,code)
+    -> values(6,6);
+ERROR 1062 (23000): Duplicate entry '6-6' for key 'hall.PRIMARY'
+mysql> insert into hall(id,code)
+    -> values(1,9);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> alter table hall drop column id;
+Query OK, 0 rows affected (0.14 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from hall;
++------+
+| code |
++------+
+|    2 |
+|    3 |
+|    4 |
+|    5 |
+|    6 |
+|    7 |
+|    9 |
++------+
+7 rows in set (0.00 sec)
+
+mysql> alter table hall add id int;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select *from hall;
++------+------+
+| code | id   |
++------+------+
+|    2 | NULL |
+|    3 | NULL |
+|    4 | NULL |
+|    5 | NULL |
+|    6 | NULL |
+|    7 | NULL |
+|    9 | NULL |
++------+------+
+7 rows in set (0.00 sec)
+
+mysql> drop table hall;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE HALL(
+    -> ID INT,CODE INT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO HALL(ID,CODE)VALUES(1,2);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> ALTER TABLE HALL ADD CONSTRAINT pk_id PRIMARY KEY(ID);
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO HALL(ID,CODE)VALUES(1,5);
+ERROR 1062 (23000): Duplicate entry '1' for key 'hall.PRIMARY'
+mysql> INSERT INTO HALL(ID,CODE)VALUES(4,5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> ALTER TABLE HALL DROP PRIMARY KEY;
+Query OK, 2 rows affected (0.09 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM HALL;
++----+------+
+| ID | CODE |
++----+------+
+|  1 |    2 |
+|  4 |    5 |
++----+------+
+2 rows in set (0.00 sec)
+
+mysql> ALTER TABLE HALL ADD CONSTRAINT pk_id PRIMARY KEY(ID);
+Query OK, 0 rows affected (0.14 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM HALL;
++----+------+
+| ID | CODE |
++----+------+
+|  1 |    2 |
+|  4 |    5 |
++----+------+
+2 rows in set (0.00 sec)
+
+mysql> ALTER TABLE HALL DROP PRIMARY KEY;
+Query OK, 2 rows affected (0.10 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO HALL(ID,CODE)VALUES(1,6);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> ALTER TABLE HALL ADD CONSTRAINT pk_id PRIMARY KEY(ID);
+ERROR 1062 (23000): Duplicate entry '1' for key 'hall.PRIMARY'
+mysql> DROP TABLE HALL;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE HALL(ID INT ,CODE INT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO HALL(ID,CODE)VALUES(1,3),(2,6);
+Query OK, 2 rows affected (0.04 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE HALL ADD CONSTRAUINT pk_id PRIMARY KEY ID;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'pk_id PRIMARY KEY ID' at line 1
+mysql> ALTER TABLE HALL ADD CONSTRAUINT pk_id PRIMARY KEY (ID);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'pk_id PRIMARY KEY (ID)' at line 1
+mysql> ALTER TABLE HALL ADD CONSTRAINT pk_id PRIMARY KEY (ID);
+Query OK, 0 rows affected (0.15 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE STUDENT(ID INT,STU_AGE INT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO STUDENT(ID,STU_AGE)VALUES(1,5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> ALTER TABLE STUDENT ADD CONSTRAINT fk_id FOREIGN KEY(ID) REFERENCES HALL(ID);
+Query OK, 1 row affected (0.13 sec)
+Records: 1  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------+---------+
+| ID   | STU_AGE |
++------+---------+
+|    1 |       5 |
++------+---------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT(ID,STU_AGE)VALUES(2,5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM STUDENT;
++------+---------+
+| ID   | STU_AGE |
++------+---------+
+|    1 |       5 |
+|    2 |       5 |
++------+---------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT(ID,STU_AGE)VALUES(3,5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`hena`.`student`, CONSTRAINT `fk_id` FOREIGN KEY (`ID`) REFERENCES `hall` (`ID`))
+mysql> INSERT INTO STUDENT(ID,STU_AGE)VALUES(1,15);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM STUDENT;
++------+---------+
+| ID   | STU_AGE |
++------+---------+
+|    1 |       5 |
+|    2 |       5 |
+|    1 |      15 |
++------+---------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT DROP FOREIGN KEY ID;
+ERROR 1091 (42000): Can't DROP 'ID'; check that column/key exists
+mysql> ALTER TABLE STUDENT DROP FOREIGN KEY fk_ID;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE STUDENT RENAME TO STUDENT_2;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SELECT *FROM STUDENT2;
+ERROR 1146 (42S02): Table 'hena.student2' doesn't exist
+mysql> SELECT *FROM STUDENT_2;
++------+---------+
+| ID   | STU_AGE |
++------+---------+
+|    1 |       5 |
+|    2 |       5 |
+|    1 |      15 |
++------+---------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT_2 RENAME STU_AGE STUDENT_AGE VARCHAR(7);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STUDENT_AGE VARCHAR(7)' at line 1
+mysql> ALTER TABLE STUDENT_2 CHANGE STU_AGE STUDENT_AGE VARCHAR(7);
+Query OK, 3 rows affected (0.13 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT_2;
++------+-------------+
+| ID   | STUDENT_AGE |
++------+-------------+
+|    1 | 5           |
+|    2 | 5           |
+|    1 | 15          |
++------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT_2(ID,STUDENT_AGE)VALUES(2,4);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM STUDENT_2;
++------+-------------+
+| ID   | STUDENT_AGE |
++------+-------------+
+|    1 | 5           |
+|    2 | 5           |
+|    1 | 15          |
+|    2 | 4           |
++------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT_2 ALTER STUDENT_AGE SET DEFAULT 12;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO STUDENT_2(ID,STUDENT_AGE)VALUES(2);
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO STUDENT_2(ID)VALUES(2);
+Query OK, 1 row affected (0.04 sec)
+
+mysql> SELECT *FROM STUDENT_2;
++------+-------------+
+| ID   | STUDENT_AGE |
++------+-------------+
+|    1 | 5           |
+|    2 | 5           |
+|    1 | 15          |
+|    2 | 4           |
+|    2 | 12          |
++------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE HALL DROP COLUMN CODE;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM HAL;L;
+ERROR 1146 (42S02): Table 'hena.hal' doesn't exist
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'L' at line 1
+mysql> SELECT *FROM HALL;
++----+
+| ID |
++----+
+|  1 |
+|  2 |
++----+
+2 rows in set (0.00 sec)
+
+mysql> ALTER TABLE HALL ADD CONSTRAINT pk_id PRIMARY KEY(ID);
+ERROR 1068 (42000): Multiple primary key defined
+mysql> ALTER TABLE HALL ADD COLUMN STUDENT_AGE INT; 
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE HALL ADD CONSTRAINT fk_HALL FOREIGN KEY(STUDENT_AGE) REFERENCES STUDENT_2(STUDENT_AGE); 
+ERROR 3780 (HY000): Referencing column 'STUDENT_AGE' and referenced column 'STUDENT_AGE' in foreign key constraint 'fk_HALL' are incompatible.
+mysql> ALTER TABLE HALL 
+    -> ADD CONSTRAINT fk_HALL 
+    -> FOREIGN KEY (STUDENT_AGE) 
+    -> REFERENCES STUDENT_2(STUDENT_AGE);
+ERROR 3780 (HY000): Referencing column 'STUDENT_AGE' and referenced column 'STUDENT_AGE' in foreign key constraint 'fk_HALL' are incompatible.
+mysql> ALTER TABLE HALL ADD CONSTRAINT fk_STUDENT_2 FOREIGN KEY(STUDENT_AGE) REFERENCES STUDENT_2(STUDENT_AGE); 
+ERROR 3780 (HY000): Referencing column 'STUDENT_AGE' and referenced column 'STUDENT_AGE' in foreign key constraint 'fk_STUDENT_2' are incompatible.
+mysql> ALTER TABLE STUDENT_2 RENAME STU_AGE STUDENT_AGE INT;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STUDENT_AGE INT' at line 1
+mysql> ALTER TABLE STUDENT_2 RENAME STUDENT_2_AGE STU_AGE INT;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STU_AGE INT' at line 1
+mysql> ALTER TABLE STUDENT_2 CHANGE STUDENT_2_AGE STU_AGE INT;
+ERROR 1054 (42S22): Unknown column 'STUDENT_2_AGE' in 'student_2'
+mysql> ALTER TABLE STUDENT_2 CHANGE STUDENT_AGE STU_AGE INT;
+Query OK, 5 rows affected (0.12 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE HALL ADD CONSTRAINT fk_STUDENT_2 FOREIGN KEY(STUDENT_AGE) REFERENCES STUDENT_2(STUDENT_AGE);
+ERROR 3734 (HY000): Failed to add the foreign key constraint. Missing column 'STUDENT_AGE' for constraint 'fk_STUDENT_2' in the referenced table 'student_2'
+mysql> ALTER TABLE HALL ADD CONSTRAINT fk_STUDENT_2 FOREIGN KEY(STU_AGE) REFERENCES STUDENT_2(STU_AGE);
+ERROR 1072 (42000): Key column 'STU_AGE' doesn't exist in table
+mysql> SELECT *FROM HALL;
++----+-------------+
+| ID | STUDENT_AGE |
++----+-------------+
+|  1 |        NULL |
+|  2 |        NULL |
++----+-------------+
+2 rows in set (0.00 sec)
+
+mysql> ALTER TABLE HALL CHANGE STUDENT_AGE STU_AGE INT;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DROP ALL FOREIGN KEY;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ALL FOREIGN KEY' at line 1
+mysql> DROP ALL FOREIGN KEYS;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ALL FOREIGN KEYS' at line 1
+mysql> SHOW INDEXES IN STUDENT;
+ERROR 1146 (42S02): Table 'hena.student' doesn't exist
+mysql> SHOW INDEXES IN STUDENT_2;
++-----------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table     | Non_unique | Key_name | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++-----------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| student_2 |          1 | fk_id    |            1 | ID          | A         |           2 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
++-----------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+1 row in set (0.06 sec)
+
+mysql> SHOW INDEXES IN HALL;
++-------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table | Non_unique | Key_name | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++-------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| hall  |          0 | PRIMARY  |            1 | ID          | A         |           2 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++-------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+1 row in set (0.01 sec)
+
+mysql> ALTER TABLE HALL DROP PRIMARY KEY;
+Query OK, 2 rows affected (0.10 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
+ERROR 1146 (42S02): Table 'hena.student' doesn't exist
+mysql> SELECT *FROM STUDENT_2;
++------+---------+
+| ID   | STU_AGE |
++------+---------+
+|    1 |       5 |
+|    2 |       5 |
+|    1 |      15 |
+|    2 |       4 |
+|    2 |      12 |
++------+---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *FROM STUDENT_2 WHERE ID>1;
++------+---------+
+| ID   | STU_AGE |
++------+---------+
+|    2 |       5 |
+|    2 |       4 |
+|    2 |      12 |
++------+---------+
+3 rows in set (0.01 sec)
+
+mysql> SELECT *FROM STUDENT_2 WHERE ID=1;
++------+---------+
+| ID   | STU_AGE |
++------+---------+
+|    1 |       5 |
+|    1 |      15 |
++------+---------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *FROM HALL;
++----+---------+
+| ID | STU_AGE |
++----+---------+
+|  1 |    NULL |
+|  2 |    NULL |
++----+---------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *FROM STUDENT_2;
++------+---------+
+| ID   | STU_AGE |
++------+---------+
+|    1 |       5 |
+|    2 |       5 |
+|    1 |      15 |
+|    2 |       4 |
+|    2 |      12 |
++------+---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT ID FROM HALL UNION SELECT STU_AGE FROM STUDENT_2;
++------+
+| ID   |
++------+
+|    1 |
+|    2 |
+|    5 |
+|   15 |
+|    4 |
+|   12 |
++------+
+6 rows in set (0.01 sec)
+
+mysql> SELECT ID FROM HALL
+    -> UNION
+    -> SELECT STU_AGE FROM STUDENT_2;
++------+
+| ID   |
++------+
+|    1 |
+|    2 |
+|    5 |
+|   15 |
+|    4 |
+|   12 |
++------+
+6 rows in set (0.00 sec)
+
+mysql> CREATE DATABASE SANA;
+Query OK, 1 row affected (0.06 sec)
+
+mysql> USE SANA;
+Database changed
+mysql> CREATE TABLE HALL(ID INT,CODE INT);
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> INSERT INTO HALL(ID,CODE)VALUES(1,3),(2,4);
+Query OK, 2 rows affected (0.02 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM HALL;
++------+------+
+| ID   | CODE |
++------+------+
+|    1 |    3 |
+|    2 |    4 |
++------+------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT AVG(ID) FROM HALL;
++---------+
+| AVG(ID) |
++---------+
+|  1.5000 |
++---------+
+1 row in set (0.01 sec)
+
+mysql> SELECT AVG(ID(2,0)) FROM HALL;
+ERROR 1305 (42000): FUNCTION sana.ID does not exist
+mysql> SELECT COUNT(ID) FROM HALL;
++-----------+
+| COUNT(ID) |
++-----------+
+|         2 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(ID) FROM HALL;
++---------+
+| SUM(ID) |
++---------+
+|       3 |
++---------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(ID) FROM HALL;
++---------+
+| MAX(ID) |
++---------+
+|       2 |
++---------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ID,CODE FROM HALL WHERE ID>1 GROUP BY CODE;
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'sana.HALL.ID' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> SELECT ID(MIN),CODE FROM HALL WHERE ID>1 GROUP BY CODE;
+ERROR 1305 (42000): FUNCTION sana.ID does not exist
+mysql> SELECT ID(MIN),CODE FROM HALL WHERE ID<2 GROUP BY CODE;
+ERROR 1305 (42000): FUNCTION sana.ID does not exist
+mysql> SELECT MIN(ID),CODE FROM HALL WHERE ID<2 GROUP BY CODE;
++---------+------+
+| MIN(ID) | CODE |
++---------+------+
+|       1 |    3 |
++---------+------+
+1 row in set (0.01 sec)
+
+mysql> SELECT MAX(ID),CODE FROM HALL WHERE ID>1 GROUP BY CODE;
++---------+------+
+| MAX(ID) | CODE |
++---------+------+
+|       2 |    4 |
++---------+------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(ID),CODE FROM HALL WHERE ID>=1 ORDER BY CODE;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #2 of SELECT list contains nonaggregated column 'sana.HALL.CODE'; this is incompatible with sql_mode=only_full_group_by
+mysql> SELECT MAX(ID),CODE FROM HALL WHERE ID>0 ORDER BY CODE;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #2 of SELECT list contains nonaggregated column 'sana.HALL.CODE'; this is incompatible with sql_mode=only_full_group_by
+mysql> SELECT ID,CODE FROM HALL WHERE ID>0 ORDER BY CODE;
++------+------+
+| ID   | CODE |
++------+------+
+|    1 |    3 |
+|    2 |    4 |
++------+------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT ID,CODE FROM HALL WHERE ID>0 ORDER BY CODE DESC;
++------+------+
+| ID   | CODE |
++------+------+
+|    2 |    4 |
+|    1 |    3 |
++------+------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT ID,CODE FROM HALL WHERE ID>0 ORDER BY CODE ASC;
++------+------+
+| ID   | CODE |
++------+------+
+|    1 |    3 |
+|    2 |    4 |
++------+------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(ID),CODE FROM HALL GROUP BY CODE HAVING COUNT(ID)>1;
+Empty set (0.00 sec)
+
+mysql> SELECT COUNT(ID),CODE FROM HALL GROUP BY CODE HAVING COUNT(ID)>0;
++-----------+------+
+| COUNT(ID) | CODE |
++-----------+------+
+|         1 |    3 |
+|         1 |    4 |
++-----------+------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(ID),CODE FROM HALL GROUP BY CODE HAVING COUNT(ID)>2;
+Empty set (0.00 sec)
+
+mysql> CREATE TABLE EMPLOYEE(ID INT PRIMARY KEY,CODE INT,NAME VARCHAR(10),SALARY INT(10,2),STATUS VARCHAR(10));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',2),STATUS VARCHAR(10))' at line 1
+mysql> CREATE TABLE EMPLOYEE(ID INT PRIMARY KEY,CODE INT,NAME VARCHAR(10),SALARY DECIMAL(10,2),STATUS VARCHAR(10));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO EMPLOYEE(ID,CODE,NAME,SALARY,STATUS)VALUES(1,2,'SANA',9000,'TEMP'),(2,2,'PINU',11000,'PER'),(3,1,'MINU',16000,'TEMP'),(4,2,'RINU',21000,'PER,),(5,2,'ONU',31200,'TEMP');
+    '> ;
+    '> INSERT INTO EMPLOYEE(ID,CODE,NAME,SALARY,STATUS)VALUES(1,2,'SANA',9000,'TEMP'),(2,2,'PINU',11000,'PER'),(3,1,'MINU',16000,'TEMP'),(4,2,'RINU',21000,'PER,),(5,2,'ONU',31200,'TEMP');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ONU',31200,'TEMP');
+;
+INSERT INTO EMPLOYEE(ID,CODE,NAME,SALARY,STATUS)VALUES(1,2' at line 1
+mysql> INSERT INTO EMPLOYEE (ID, CODE, NAME, SALARY, STATUS) 
+    -> VALUES 
+    -> (1,2,'SANA',9000,'TEMP'),
+    -> (2,2,'PINU',11000,'PER'),
+    -> (3,1,'MINU',16000,'TEMP'),
+    -> (4,2,'RINU',21000,'PER'),
+    -> (5,2,'ONU',31200,'TEMP');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM EMPLOYEE;
++----+------+------+----------+--------+
+| ID | CODE | NAME | SALARY   | STATUS |
++----+------+------+----------+--------+
+|  1 |    2 | SANA |  9000.00 | TEMP   |
+|  2 |    2 | PINU | 11000.00 | PER    |
+|  3 |    1 | MINU | 16000.00 | TEMP   |
+|  4 |    2 | RINU | 21000.00 | PER    |
+|  5 |    2 | ONU  | 31200.00 | TEMP   |
++----+------+------+----------+--------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT AVG(SALARY) FROM EMPLOYEE WHERE SALARY>20000;
++--------------+
+| AVG(SALARY)  |
++--------------+
+| 26100.000000 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(SALARY) FROM EMPLOYEE WHERE SALARY<20000;
++-------------+
+| MAX(SALARY) |
++-------------+
+|    16000.00 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(ID) WHERE SALARY<30000 AND STATUS=PER;
+ERROR 1054 (42S22): Unknown column 'ID' in 'field list'
+mysql> SELECT COUNT(ID) WHERE SALARY<30000 AND STATUS='PER';
+ERROR 1054 (42S22): Unknown column 'ID' in 'field list'
+mysql> SELECT COUNT(*) AS TOTAL_EMP FROM EMPLOYEE WHERE SALARY<30000 AND STATUS='PER';
++-----------+
+| TOTAL_EMP |
++-----------+
+|         2 |
++-----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT COUNT(*) AS TOTAL_EMP FROM EMPLOYEE WHERE SALARY<10000 AND STATUS='PER';
++-----------+
+| TOTAL_EMP |
++-----------+
+|         0 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(SALARY) WHERE SALARY IS BETWEEN 20000 AND 40000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'BETWEEN 20000 AND 40000' at line 1
+mysql> SELECT SUM(SALARY) FROM EMPLOYEE WHERE SALARY IS BETWEEN 20000 AND 40000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'BETWEEN 20000 AND 40000' at line 1
+mysql> SELECT SUM(SALARY) FROM EMPLOYEE WHERE SALARY BETWEEN 20000 AND 40000;
++-------------+
+| SUM(SALARY) |
++-------------+
+|    52200.00 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(SALARY) AS TOTAL_SUM FROM EMPLOYEE WHERE SALARY BETWEEN 20000 AND 40000;
++-----------+
+| TOTAL_SUM |
++-----------+
+|  52200.00 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SALARY,NAME FROM EMPLOYEE WHERE SALARY>AVG(SUM),ORDER BY NAME DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',ORDER BY NAME DESC' at line 1
+mysql> SELECT SALARY,NAME FROM EMPLOYEE WHERE SALARY>(SELECT AVG(SUM) FROM EMPLOYEE),ORDER BY NAME DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',ORDER BY NAME DESC' at line 1
+mysql> SELECT SALARY,NAME FROM EMPLOYEE WHERE SALARY>(SELECT AVG(SALARY) FROM EMPLOYEE),ORDER BY NAME DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',ORDER BY NAME DESC' at line 1
+mysql> SELECT SALARY,NAME FROM EMPLOYEE WHERE SALARY>(SELECT AVG(SALARY) FROM EMPLOYEE) ORDER BY NAME DESC;
++----------+------+
+| SALARY   | NAME |
++----------+------+
+| 21000.00 | RINU |
+| 31200.00 | ONU  |
++----------+------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE SALARY>ALL(SELECT *FROM EMPLOYEE WHERE ID=2);
+ERROR 1241 (21000): Operand should contain 1 column(s)
+mysql> SELECT *FROM EMPLOYEE WHERE SALARY>ALL(SELECT SALARY FROM EMPLOYEE WHERE ID=2);
++----+------+------+----------+--------+
+| ID | CODE | NAME | SALARY   | STATUS |
++----+------+------+----------+--------+
+|  3 |    1 | MINU | 16000.00 | TEMP   |
+|  4 |    2 | RINU | 21000.00 | PER    |
+|  5 |    2 | ONU  | 31200.00 | TEMP   |
++----+------+------+----------+--------+
+3 rows in set (0.01 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE SALARY>ANY(SELECT SALARY FROM EMPLOYEE WHERE ID=2);
++----+------+------+----------+--------+
+| ID | CODE | NAME | SALARY   | STATUS |
++----+------+------+----------+--------+
+|  3 |    1 | MINU | 16000.00 | TEMP   |
+|  4 |    2 | RINU | 21000.00 | PER    |
+|  5 |    2 | ONU  | 31200.00 | TEMP   |
++----+------+------+----------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE SALARY>ANY(SELECT SALARY FROM EMPLOYEE WHERE ID>2);
++----+------+------+----------+--------+
+| ID | CODE | NAME | SALARY   | STATUS |
++----+------+------+----------+--------+
+|  4 |    2 | RINU | 21000.00 | PER    |
+|  5 |    2 | ONU  | 31200.00 | TEMP   |
++----+------+------+----------+--------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE SALARY BETWEEN 20000 AND 30000;
++----+------+------+----------+--------+
+| ID | CODE | NAME | SALARY   | STATUS |
++----+------+------+----------+--------+
+|  4 |    2 | RINU | 21000.00 | PER    |
++----+------+------+----------+--------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE SALARY BETWEEN 16000 AND 30000;
++----+------+------+----------+--------+
+| ID | CODE | NAME | SALARY   | STATUS |
++----+------+------+----------+--------+
+|  3 |    1 | MINU | 16000.00 | TEMP   |
+|  4 |    2 | RINU | 21000.00 | PER    |
++----+------+------+----------+--------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE SALARY BETWEEN IN(16000,30000);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IN(16000,30000)' at line 1
+mysql> SELECT *FROM EMPLOYEE WHERE SALARY IN(16000,30000);
++----+------+------+----------+--------+
+| ID | CODE | NAME | SALARY   | STATUS |
++----+------+------+----------+--------+
+|  3 |    1 | MINU | 16000.00 | TEMP   |
++----+------+------+----------+--------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE NAME LIKE'%S';
+Empty set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE NAME LIKE'S%';
++----+------+------+---------+--------+
+| ID | CODE | NAME | SALARY  | STATUS |
++----+------+------+---------+--------+
+|  1 |    2 | SANA | 9000.00 | TEMP   |
++----+------+------+---------+--------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE NAME LIKE'%INU';
++----+------+------+----------+--------+
+| ID | CODE | NAME | SALARY   | STATUS |
++----+------+------+----------+--------+
+|  2 |    2 | PINU | 11000.00 | PER    |
+|  3 |    1 | MINU | 16000.00 | TEMP   |
+|  4 |    2 | RINU | 21000.00 | PER    |
++----+------+------+----------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE NAME LIKE'_%A';
++----+------+------+---------+--------+
+| ID | CODE | NAME | SALARY  | STATUS |
++----+------+------+---------+--------+
+|  1 |    2 | SANA | 9000.00 | TEMP   |
++----+------+------+---------+--------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE WHERE NAME LIKE'_A%';
++----+------+------+---------+--------+
+| ID | CODE | NAME | SALARY  | STATUS |
++----+------+------+---------+--------+
+|  1 |    2 | SANA | 9000.00 | TEMP   |
++----+------+------+---------+--------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DAY (CURDATE());
++-----------------+
+| DAY (CURDATE()) |
++-----------------+
+|              22 |
++-----------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT DATE("2018-06-15");
++--------------------+
+| DATE("2018-06-15") |
++--------------------+
+| 2018-06-15         |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DATE_FORMAT("2017-06-15", "%Y");
++---------------------------------+
+| DATE_FORMAT("2017-06-15", "%Y") |
++---------------------------------+
+| 2017                            |
++---------------------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT DATE_FORMAT("2017-06-15", "%M");
++---------------------------------+
+| DATE_FORMAT("2017-06-15", "%M") |
++---------------------------------+
+| June                            |
++---------------------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT DATE_ADD("2017-06-15", INTERVAL 10 DAY);
++-----------------------------------------+
+| DATE_ADD("2017-06-15", INTERVAL 10 DAY) |
++-----------------------------------------+
+| 2017-06-25                              |
++-----------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DATE_SUB("2018-09-23",INTERVAL 12 DAY);
++----------------------------------------+
+| DATE_SUB("2018-09-23",INTERVAL 12 DAY) |
++----------------------------------------+
+| 2018-09-11                             |
++----------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DAYOFWEEK("2017-06-15");
++-------------------------+
+| DAYOFWEEK("2017-06-15") |
++-------------------------+
+|                       5 |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DAYOFWEEK("2017-06-13");
++-------------------------+
+| DAYOFWEEK("2017-06-13") |
++-------------------------+
+|                       3 |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DAYOFYEAR(CURDATE());
++----------------------+
+| DAYOFYEAR(CURDATE()) |
++----------------------+
+|                   53 |
++----------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SYSDATE();
++---------------------+
+| SYSDATE()           |
++---------------------+
+| 2026-02-22 18:15:29 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT LENGTH("education");
++---------------------+
+| LENGTH("education") |
++---------------------+
+|                   9 |
++---------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT INSTR("education", “a”);
+ERROR 1054 (42S22): Unknown column '“a”' in 'field list'
+mysql> SELECT INSTR("educationa", "A");
++--------------------------+
+| INSTR("educationa", "A") |
++--------------------------+
+|                        5 |
++--------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT INSTR("educationa", "a");
++--------------------------+
+| INSTR("educationa", "a") |
++--------------------------+
+|                        5 |
++--------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT LCASE("education");
++--------------------+
+| LCASE("education") |
++--------------------+
+| education          |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT UCASE("education");
++--------------------+
+| UCASE("education") |
++--------------------+
+| EDUCATION          |
++--------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT ABS(-15);
++----------+
+| ABS(-15) |
++----------+
+|       15 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT CEIL(7.6);
++-----------+
+| CEIL(7.6) |
++-----------+
+|         8 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT FLOOR(7.6);
++------------+
+| FLOOR(7.6) |
++------------+
+|          7 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ROUND(7.6);
++------------+
+| ROUND(7.6) |
++------------+
+|          8 |
++------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT SQRT(7.6);
++-------------------+
+| SQRT(7.6)         |
++-------------------+
+| 2.756809750418044 |
++-------------------+
+1 row in set (0.01 sec)
+
+mysql> DROP TABLE EMPLOYEE;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> SHOW ALL TABLES;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ALL TABLES' at line 1
+mysql> SHOW TABLES;
++----------------+
+| Tables_in_sana |
++----------------+
+| hall           |
++----------------+
+1 row in set (0.05 sec)
+
+mysql> CREATE TABLE SALARY(SAL_ID INT PRIMARY KEY,SAL_AMOUNT INT);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE DEPARTMENT(DEPT_ID INT PRIMARY KEY,DEPT_NAME VARCHAR(10),SAL_ID INT,FOREIGN KEY(SAL_ID) REFERENCES SALARY(SAL_ID));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> CREATE TABLE EMPLOYEE(EMP_ID INT PRIMARY KEY,EMP_NAME VARCHAR(10),DEPT_ID INT,FOREIGN KEY(DEPT_ID)REFERENCES DEPARTMENT(DEPT_ID));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO SALARY (SAL_ID, SAL_AMOUNT) VALUES
+    -> (1,10000),
+    -> (2,20000),
+    -> (3,30000),
+    -> (4,40000),
+    -> (5,50000);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO DEPARTMENT (DEPT_ID, DEPT_NAME, SAL_ID) VALUES
+    -> (101,'HR',1),
+    -> (102,'SALES',2),
+    -> (103,'ADMIN',3),
+    -> (104,'IT',4),
+    -> (105,'FIN',5);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO EMPLOYEE (EMP_ID, EMP_NAME, DEPT_ID) VALUES
+    -> (1,'SANA',101),
+    -> (2,'RAJU',102),
+    -> (3,'MINU',103),
+    -> (4,'KIRAN',104),
+    -> (5,'LATHA',105);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT E.EMP_ID,E.EMP_NAME FROM EMPLOYEE E JOIN DEPARTMENT D ON E.DEPT_ID=D.DEPT_ID JOIN SALARY S ON D.SAL_ID=S.SAL_ID WHERE S.SAL_AMOUNT>(SELECT AVG(SAL_AMOUNT) FROM SALARY);
++--------+----------+
+| EMP_ID | EMP_NAME |
++--------+----------+
+|      4 | KIRAN    |
+|      5 | LATHA    |
++--------+----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT D.DEPT_ID, D.DEPT_NAME
+    -> FROM DEPARTMENT D
+    -> JOIN SALARY S ON D.SAL_ID = S.SAL_ID
+    -> WHERE S.SAL_AMOUNT = (SELECT MAX(SALARY) FROM SALARY WHERE SAL_AMOUNT<(SELECT MAX(SALARY) FROM SALARY));
+ERROR 1054 (42S22): Unknown column 'SALARY' in 'field list'
+mysql> WHERE S.SAL_AMOUNT = (SELECT MAX(SALARY) FROM SALARY WHERE SAL_AMOUNT<(SELECT MAX(SAL_AMOUNT) FROM SALARY));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE S.SAL_AMOUNT = (SELECT MAX(SALARY) FROM SALARY WHERE SAL_AMOUNT<(SELECT MA' at line 1
+mysql> SELECT D.DEPT_ID, D.DEPT_NAME
+    ->     -> FROM DEPARTMENT D
+    ->     -> JOIN SALARY S ON D.SAL_ID = S.SAL_ID
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM DEPARTMENT D
+    -> JOIN SALARY S ON D.SAL_ID = S.SAL_ID' at line 2
+mysql> SELECT D.DEPT_ID, D.DEPT_NAME
+    -> FROM DEPARTMENT D
+    -> JOIN SALARY S ON D.SAL_ID = S.SAL_ID
+    -> WHERE S.SAL_AMOUNT = 
+    -> (
+    ->    SELECT MAX(SAL_AMOUNT)
+    ->    FROM SALARY
+    ->    WHERE SAL_AMOUNT < (SELECT MAX(SAL_AMOUNT) FROM SALARY)
+    -> );
++---------+-----------+
+| DEPT_ID | DEPT_NAME |
++---------+-----------+
+|     104 | IT        |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SAL_AMOUNT FROM SALARY WHERE SAL_AMOUNT<>(SELECT MIN(SAL_AMOUNT) FROM SALARY);
++------------+
+| SAL_AMOUNT |
++------------+
+|      20000 |
+|      30000 |
+|      40000 |
+|      50000 |
++------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT SAL_AMOUNT,SAL_AMOUNT*.75 FROM SALARY;
++------------+----------------+
+| SAL_AMOUNT | SAL_AMOUNT*.75 |
++------------+----------------+
+|      10000 |        7500.00 |
+|      20000 |       15000.00 |
+|      30000 |       22500.00 |
+|      40000 |       30000.00 |
+|      50000 |       37500.00 |
++------------+----------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT S.SAL_AMOUNT,COUNT(E.EMP_ID) FROM EMPLOYEE E JOIN DEPARTMENT D ON D.DEPT_ID=E.DEPT_ID JOIN SALARY S ON S.SAL_ID=D.SAL_ID GROUP BY S.SAL_AMOUNT ORDER BY S.SAL_AMOUNT DESC;
++------------+-----------------+
+| SAL_AMOUNT | COUNT(E.EMP_ID) |
++------------+-----------------+
+|      50000 |               1 |
+|      40000 |               1 |
+|      30000 |               1 |
+|      20000 |               1 |
+|      10000 |               1 |
++------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT S.SAL_AMOUNT, COUNT(E.EMP_ID) AS NO_OF_EMPLOYEES
+    -> FROM EMPLOYEE E
+    -> JOIN DEPARTMENT D ON E.DEPT_ID = D.DEPT_ID
+    -> JOIN SALARY S ON D.SAL_ID = S.SAL_ID
+    -> GROUP BY S.SAL_AMOUNT
+    -> ORDER BY S.SAL_AMOUNT DESC;
++------------+-----------------+
+| SAL_AMOUNT | NO_OF_EMPLOYEES |
++------------+-----------------+
+|      50000 |               1 |
+|      40000 |               1 |
+|      30000 |               1 |
+|      20000 |               1 |
+|      10000 |               1 |
++------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT S.SAL_AMOUNT, COUNT(E.EMP_ID) AS NO_OF_EMPLOYEES
+    -> FROM EMPLOYEE E
+    -> JOIN DEPARTMENT D ON E.DEPT_ID = D.DEPT_ID
+    -> JOIN SALARY S ON D.SAL_ID = S.SAL_ID
+    -> GROUP BY S.SAL_AMOUNT;
++------------+-----------------+
+| SAL_AMOUNT | NO_OF_EMPLOYEES |
++------------+-----------------+
+|      10000 |               1 |
+|      20000 |               1 |
+|      30000 |               1 |
+|      40000 |               1 |
+|      50000 |               1 |
++------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE (EMP_ID, EMP_NAME, DEPT_ID) VALUES
+    -> (6, 'ANU', 1),   -- Same salary as EMP_ID 1 (10000)
+    -> (7, 'RAJU', 2),  -- Same salary as EMP_ID 2 (20000)
+    -> (8, 'KIRAN', 2), -- Same salary as EMP_ID 2 (20000)
+    -> (9, 'MOHAN', 3), -- Same salary as EMP_ID 3 (30000)
+    -> (10, 'LATHA', 4); -- Same salary as EMP_ID 4 (40000)
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`sana`.`employee`, CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`DEPT_ID`) REFERENCES `department` (`DEPT_ID`))
+mysql> CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password123';
+ERROR 1396 (HY000): Operation CREATE USER failed for 'newuser'@'localhost'
+mysql> CREATE USER 'MINOS'@'localhost' IDENTIFIED BY 'password123';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT *FROM EMPLOYEE;
++--------+----------+---------+
+| EMP_ID | EMP_NAME | DEPT_ID |
++--------+----------+---------+
+|      1 | SANA     |     101 |
+|      2 | RAJU     |     102 |
+|      3 | MINU     |     103 |
+|      4 | KIRAN    |     104 |
+|      5 | LATHA    |     105 |
++--------+----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT USER,HOST FROM MYSQL.USER;
++------------------+-----------+
+| USER             | HOST      |
++------------------+-----------+
+| MINOS            | localhost |
+| mysql.infoschema | localhost |
+| mysql.session    | localhost |
+| mysql.sys        | localhost |
+| newuser          | localhost |
+| root             | localhost |
++------------------+-----------+
+6 rows in set (0.00 sec)
+
+mysql> DROP USER 'NEWUSER'@'LOCALHOST'
+    -> ;
+ERROR 1396 (HY000): Operation DROP USER failed for 'NEWUSER'@'localhost'
+mysql> DROP USER 'minos'@'LOCALHOST';
+ERROR 1396 (HY000): Operation DROP USER failed for 'minos'@'localhost'
+mysql> DROP USER 'minos'@'localhost';
+ERROR 1396 (HY000): Operation DROP USER failed for 'minos'@'localhost'
+mysql> SELECT User, Host FROM mysql.user WHERE User = 'minos';
+Empty set (0.01 sec)
+
+mysql> DROP USER IF EXISTS 'minos'@'localhost';
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql> select user,host from mysql.user;
++------------------+-----------+
+| user             | host      |
++------------------+-----------+
+| MINOS            | localhost |
+| mysql.infoschema | localhost |
+| mysql.session    | localhost |
+| mysql.sys        | localhost |
+| newuser          | localhost |
+| root             | localhost |
++------------------+-----------+
+6 rows in set (0.00 sec)
+
+mysql> create user 'amn' @'localhost' identified by '1234554321';
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select user,host from mysql.user;
++------------------+-----------+
+| user             | host      |
++------------------+-----------+
+| MINOS            | localhost |
+| amn              | localhost |
+| mysql.infoschema | localhost |
+| mysql.session    | localhost |
+| mysql.sys        | localhost |
+| newuser          | localhost |
+| root             | localhost |
++------------------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> drop user 'amn' @'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> create database gandoo;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> use gandoo;
+Database changed
+mysql> create table gandoo(id int,code int);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into gandoo(id,code) values(1,3),(2,4);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select *from gandoo;
++------+------+
+| id   | code |
++------+------+
+|    1 |    3 |
+|    2 |    4 |
++------+------+
+2 rows in set (0.00 sec)
+
+mysql> grant insert on gandoo.gandoo to 'amn'@'localhost';
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> GRANT INSERT ON gandoo.gandoo TO 'amn'@'localhost';
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> GRANT INSERT ON gandoo.gandoo TO 'amn'@'localhost';
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> FLUSH PRIVILEGES;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT USER(), CURRENT_USER();
++----------------+----------------+
+| USER()         | CURRENT_USER() |
++----------------+----------------+
+| root@localhost | root@localhost |
++----------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> grant insert on gandoo.gandoo to 'amn'@'localhost';
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> grant insert on gandoo.gandoo to 'root'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select *from gandoo;
++------+------+
+| id   | code |
++------+------+
+|    1 |    3 |
+|    2 |    4 |
++------+------+
+2 rows in set (0.00 sec)
+
+mysql> select user,host from mysql.user;
++------------------+-----------+
+| user             | host      |
++------------------+-----------+
+| MINOS            | localhost |
+| mysql.infoschema | localhost |
+| mysql.session    | localhost |
+| mysql.sys        | localhost |
+| newuser          | localhost |
+| root             | localhost |
++------------------+-----------+
+6 rows in set (0.00 sec)
+
+mysql> create user 'santo'@'localhost' identified by 'abcd';
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select user,host from mysql.user;
++------------------+-----------+
+| user             | host      |
++------------------+-----------+
+| MINOS            | localhost |
+| mysql.infoschema | localhost |
+| mysql.session    | localhost |
+| mysql.sys        | localhost |
+| newuser          | localhost |
+| root             | localhost |
+| santo            | localhost |
++------------------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> show databses;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'databses' at line 1
+mysql> show databases;
++-------------------------------------------+
+| Database                                  |
++-------------------------------------------+
+| company                                   |
+| dbass_2                                   |
+| dblab10                                   |
+| gandoo                                    |
+| hama                                      |
+| hena                                      |
+| hino                                      |
+| hospital_management                       |
+| ict_14batch                               |
+| ict_b                                     |
+| ict_c                                     |
+| ict_d                                     |
+| ict_e                                     |
+| iit                                       |
+| iit_14                                    |
+| information_schema                        |
+| lab_06                                    |
+| lab_07                                    |
+| m                                         |
+| medical_appointment_system                |
+| mino1                                     |
+| minu                                      |
+| minu1                                     |
+| mysql                                     |
+| online_medical_appointment_booking_system |
+| performance_schema                        |
+| prottassa_vi                              |
+| sana                                      |
+| sb                                        |
+| shanto                                    |
+| student                                   |
+| sys                                       |
++-------------------------------------------+
+32 rows in set (0.01 sec)
+
+mysql> show tables;
++------------------+
+| Tables_in_gandoo |
++------------------+
+| gandoo           |
++------------------+
+1 row in set (0.01 sec)
+
+mysql> grant select,insert,update on gandoo.gandoo to 'santo'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> revoke select,insert,update on gandoo.gandoo from 'santo'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select user,host from mysql.user;
++------------------+-----------+
+| user             | host      |
++------------------+-----------+
+| MINOS            | localhost |
+| mysql.infoschema | localhost |
+| mysql.session    | localhost |
+| mysql.sys        | localhost |
+| newuser          | localhost |
+| root             | localhost |
+| santo            | localhost |
++------------------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> drop user 'santo'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> show databases;
++-------------------------------------------+
+| Database                                  |
++-------------------------------------------+
+| company                                   |
+| dbass_2                                   |
+| dblab10                                   |
+| gandoo                                    |
+| hama                                      |
+| hena                                      |
+| hino                                      |
+| hospital_management                       |
+| ict_14batch                               |
+| ict_b                                     |
+| ict_c                                     |
+| ict_d                                     |
+| ict_e                                     |
+| iit                                       |
+| iit_14                                    |
+| information_schema                        |
+| lab_06                                    |
+| lab_07                                    |
+| m                                         |
+| medical_appointment_system                |
+| mino1                                     |
+| minu                                      |
+| minu1                                     |
+| mysql                                     |
+| online_medical_appointment_booking_system |
+| performance_schema                        |
+| prottassa_vi                              |
+| sana                                      |
+| sb                                        |
+| shanto                                    |
+| student                                   |
+| sys                                       |
++-------------------------------------------+
+32 rows in set (0.00 sec)
+
+mysql> use student;
+Database changed
+mysql> show tables;
+Empty set (0.01 sec)
+
+mysql> user sys;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'user sys' at line 1
+mysql> use sys;
+Database changed
+mysql> show tables;
++-----------------------------------------------+
+| Tables_in_sys                                 |
++-----------------------------------------------+
+| host_summary                                  |
+| host_summary_by_file_io                       |
+| host_summary_by_file_io_type                  |
+| host_summary_by_stages                        |
+| host_summary_by_statement_latency             |
+| host_summary_by_statement_type                |
+| innodb_buffer_stats_by_schema                 |
+| innodb_buffer_stats_by_table                  |
+| innodb_lock_waits                             |
+| io_by_thread_by_latency                       |
+| io_global_by_file_by_bytes                    |
+| io_global_by_file_by_latency                  |
+| io_global_by_wait_by_bytes                    |
+| io_global_by_wait_by_latency                  |
+| latest_file_io                                |
+| memory_by_host_by_current_bytes               |
+| memory_by_thread_by_current_bytes             |
+| memory_by_user_by_current_bytes               |
+| memory_global_by_current_bytes                |
+| memory_global_total                           |
+| metrics                                       |
+| processlist                                   |
+| ps_check_lost_instrumentation                 |
+| schema_auto_increment_columns                 |
+| schema_index_statistics                       |
+| schema_object_overview                        |
+| schema_redundant_indexes                      |
+| schema_table_lock_waits                       |
+| schema_table_statistics                       |
+| schema_table_statistics_with_buffer           |
+| schema_tables_with_full_table_scans           |
+| schema_unused_indexes                         |
+| session                                       |
+| session_ssl_status                            |
+| statement_analysis                            |
+| statements_with_errors_or_warnings            |
+| statements_with_full_table_scans              |
+| statements_with_runtimes_in_95th_percentile   |
+| statements_with_sorting                       |
+| statements_with_temp_tables                   |
+| sys_config                                    |
+| user_summary                                  |
+| user_summary_by_file_io                       |
+| user_summary_by_file_io_type                  |
+| user_summary_by_stages                        |
+| user_summary_by_statement_latency             |
+| user_summary_by_statement_type                |
+| version                                       |
+| wait_classes_global_by_avg_latency            |
+| wait_classes_global_by_latency                |
+| waits_by_host_by_latency                      |
+| waits_by_user_by_latency                      |
+| waits_global_by_latency                       |
+| x$host_summary                                |
+| x$host_summary_by_file_io                     |
+| x$host_summary_by_file_io_type                |
+| x$host_summary_by_stages                      |
+| x$host_summary_by_statement_latency           |
+| x$host_summary_by_statement_type              |
+| x$innodb_buffer_stats_by_schema               |
+| x$innodb_buffer_stats_by_table                |
+| x$innodb_lock_waits                           |
+| x$io_by_thread_by_latency                     |
+| x$io_global_by_file_by_bytes                  |
+| x$io_global_by_file_by_latency                |
+| x$io_global_by_wait_by_bytes                  |
+| x$io_global_by_wait_by_latency                |
+| x$latest_file_io                              |
+| x$memory_by_host_by_current_bytes             |
+| x$memory_by_thread_by_current_bytes           |
+| x$memory_by_user_by_current_bytes             |
+| x$memory_global_by_current_bytes              |
+| x$memory_global_total                         |
+| x$processlist                                 |
+| x$ps_digest_95th_percentile_by_avg_us         |
+| x$ps_digest_avg_latency_distribution          |
+| x$ps_schema_table_statistics_io               |
+| x$schema_flattened_keys                       |
+| x$schema_index_statistics                     |
+| x$schema_table_lock_waits                     |
+| x$schema_table_statistics                     |
+| x$schema_table_statistics_with_buffer         |
+| x$schema_tables_with_full_table_scans         |
+| x$session                                     |
+| x$statement_analysis                          |
+| x$statements_with_errors_or_warnings          |
+| x$statements_with_full_table_scans            |
+| x$statements_with_runtimes_in_95th_percentile |
+| x$statements_with_sorting                     |
+| x$statements_with_temp_tables                 |
+| x$user_summary                                |
+| x$user_summary_by_file_io                     |
+| x$user_summary_by_file_io_type                |
+| x$user_summary_by_stages                      |
+| x$user_summary_by_statement_latency           |
+| x$user_summary_by_statement_type              |
+| x$wait_classes_global_by_avg_latency          |
+| x$wait_classes_global_by_latency              |
+| x$waits_by_host_by_latency                    |
+| x$waits_by_user_by_latency                    |
+| x$waits_global_by_latency                     |
++-----------------------------------------------+
+101 rows in set (0.02 sec)
+
+mysql> show databases;
++-------------------------------------------+
+| Database                                  |
++-------------------------------------------+
+| company                                   |
+| dbass_2                                   |
+| dblab10                                   |
+| gandoo                                    |
+| hama                                      |
+| hena                                      |
+| hino                                      |
+| hospital_management                       |
+| ict_14batch                               |
+| ict_b                                     |
+| ict_c                                     |
+| ict_d                                     |
+| ict_e                                     |
+| iit                                       |
+| iit_14                                    |
+| information_schema                        |
+| lab_06                                    |
+| lab_07                                    |
+| m                                         |
+| medical_appointment_system                |
+| mino1                                     |
+| minu                                      |
+| minu1                                     |
+| mysql                                     |
+| online_medical_appointment_booking_system |
+| performance_schema                        |
+| prottassa_vi                              |
+| sana                                      |
+| sb                                        |
+| shanto                                    |
+| student                                   |
+| sys                                       |
++-------------------------------------------+
+32 rows in set (0.00 sec)
+
+mysql> use minu;
+Database changed
+mysql> show tables;
++----------------+
+| Tables_in_minu |
++----------------+
+| hall           |
+| student        |
+| student2       |
++----------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from hall;
++---------+-----------+
+| HALL_ID | HALL_NAME |
++---------+-----------+
+|       1 | MH        |
+|       2 | SSB       |
++---------+-----------+
+2 rows in set (0.03 sec)
+
+mysql> show tables;
++----------------+
+| Tables_in_minu |
++----------------+
+| hall           |
+| student        |
+| student2       |
++----------------+
+3 rows in set (0.00 sec)
+
+mysql> create view santo as select HALL_NAME from hall;
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> show tables;
++----------------+
+| Tables_in_minu |
++----------------+
+| hall           |
+| santo          |
+| student        |
+| student2       |
++----------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from santo;
++-----------+
+| HALL_NAME |
++-----------+
+| MH        |
+| SSB       |
++-----------+
+2 rows in set (0.01 sec)
+
+mysql> create or rename view santo as select HALL_ID from hall;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'rename view santo as select HALL_ID from hall' at line 1
+mysql> create or replace view santo as select HALL_ID from hall;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select * from santo;
++---------+
+| HALL_ID |
++---------+
+|       1 |
+|       2 |
++---------+
+2 rows in set (0.00 sec)
+
+mysql> drop view santo;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> show tables;
++----------------+
+| Tables_in_minu |
++----------------+
+| hall           |
+| student        |
+| student2       |
++----------------+
+3 rows in set (0.00 sec)
+
+mysql> Terminal close -- exit!

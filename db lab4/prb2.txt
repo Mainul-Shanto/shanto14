@@ -1,0 +1,323 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| ict_14batch        |
+| ict_b              |
+| ict_c              |
+| ict_d              |
+| ict_e              |
+| iit                |
+| iit_14             |
+| information_schema |
+| m                  |
+| minu               |
+| mysql              |
+| performance_schema |
+| shanto             |
+| student            |
+| sys                |
++--------------------+
+16 rows in set (0.12 sec)
+
+mysql> use iit;
+Database changed
+mysql> CREATE TABLE employee (
+    ->     id INT PRIMARY KEY,
+    ->     name VARCHAR(50),
+    ->     salary DECIMAL(10,2)
+    -> );
+Query OK, 0 rows affected (0.14 sec)
+
+mysql> INSERT INTO employee (id, name, salary)
+    -> VALUES
+    -> (1, 'Amit', 35000),
+    -> (2, 'Neha', 42000),
+    -> (3, 'Rohit', 50000),
+    -> (4, 'Sara', 38000),
+    -> (5, 'Karan', 60000);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> selectv *from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'selectv *from employee' at line 1
+mysql> select *from employee;
++----+-------+----------+
+| id | name  | salary   |
++----+-------+----------+
+|  1 | Amit  | 35000.00 |
+|  2 | Neha  | 42000.00 |
+|  3 | Rohit | 50000.00 |
+|  4 | Sara  | 38000.00 |
+|  5 | Karan | 60000.00 |
++----+-------+----------+
+5 rows in set (0.01 sec)
+
+mysql> select *from employee where name like '__ha%'; 
++----+------+----------+
+| id | name | salary   |
++----+------+----------+
+|  2 | Neha | 42000.00 |
++----+------+----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM employee
+    -> WHERE salary BETWEEN 40000 AND 60000;
++----+-------+----------+
+| id | name  | salary   |
++----+-------+----------+
+|  2 | Neha  | 42000.00 |
+|  3 | Rohit | 50000.00 |
+|  5 | Karan | 60000.00 |
++----+-------+----------+
+3 rows in set (0.01 sec)
+
+mysql> SELECT name, salary
+    -> FROM employee
+    -> WHERE salary > ANY (SELECT salary FROM employee WHERE id = 1);
++-------+----------+
+| name  | salary   |
++-------+----------+
+| Neha  | 42000.00 |
+| Rohit | 50000.00 |
+| Sara  | 38000.00 |
+| Karan | 60000.00 |
++-------+----------+
+4 rows in set (0.01 sec)
+
+mysql> SELECT name, salary
+    -> FROM employee
+    -> WHERE salary > ALL (SELECT age FROM student);
+ERROR 1146 (42S02): Table 'iit.student' doesn't exist
+mysql> SELECT name, salary
+    ->     -> FROM employee
+    ->     -> WHERE salary > ALL (SELECT salary FROM employee WHERE id = 1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM employee
+    -> WHERE salary > ALL (SELECT salary FROM employee WHERE id = ' at line 2
+mysql> SELECT name, salary
+    -> FROM employee
+    -> WHERE salary > ALL (
+    ->   SELECT salary
+    ->   FROM employee
+    ->   WHERE id = 1
+    -> );
++-------+----------+
+| name  | salary   |
++-------+----------+
+| Neha  | 42000.00 |
+| Rohit | 50000.00 |
+| Sara  | 38000.00 |
+| Karan | 60000.00 |
++-------+----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT name, salary
+    -> FROM employee
+    -> WHERE salary BETWEEN 40000 AND 60000;
++-------+----------+
+| name  | salary   |
++-------+----------+
+| Neha  | 42000.00 |
+| Rohit | 50000.00 |
+| Karan | 60000.00 |
++-------+----------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT name, salary
+    -> FROM employee
+    -> WHERE salary IN (35000, 50000, 60000);
++-------+----------+
+| name  | salary   |
++-------+----------+
+| Amit  | 35000.00 |
+| Rohit | 50000.00 |
+| Karan | 60000.00 |
++-------+----------+
+3 rows in set (0.00 sec)
+
+mysql>  SELECT name, salary
+    ->     -> FROM employee
+    ->     -> WHERE salary IN (35000, 50000);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM employee
+    -> WHERE salary IN (35000, 50000)' at line 2
+mysql> SELECT name, salary
+    -> FROM employee
+    -> WHERE salary IN (35000, 50000);
++-------+----------+
+| name  | salary   |
++-------+----------+
+| Amit  | 35000.00 |
+| Rohit | 50000.00 |
++-------+----------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE student (
+    ->     studentID INT PRIMARY KEY,
+    ->     studentName VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO student (studentID, studentName, age, course)
+    -> VALUES
+    -> (101, 'Riya', 19, 'BCA'),
+    -> (102, 'Arjun', 20, 'BBA'),
+    -> (103, 'Meera', 18, 'BSc'),
+    -> (104, 'Vikas', 21, 'MBA'),
+    -> (105, 'Sneha', 19, 'BA');
+ERROR 1054 (42S22): Unknown column 'age' in 'field list'
+mysql> INSERT INTO student (studentID, studentName)
+    -> VALUES
+    -> (101, 'Riya'),
+    -> (102, 'Arjun'),
+    -> (103, 'Meera'),
+    -> (104, 'Vikas'),
+    -> (105, 'Sneha');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++-----------+-------------+
+| studentID | studentName |
++-----------+-------------+
+|       101 | Riya        |
+|       102 | Arjun       |
+|       103 | Meera       |
+|       104 | Vikas       |
+|       105 | Sneha       |
++-----------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *FROM STUDENT WHERE STUDENTID IN(SELECT ID FROM EMPLOYEE WHERE SALARY=35000);
+Empty set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE; 
++----+-------+----------+
+| id | name  | salary   |
++----+-------+----------+
+|  1 | Amit  | 35000.00 |
+|  2 | Neha  | 42000.00 |
+|  3 | Rohit | 50000.00 |
+|  4 | Sara  | 38000.00 |
+|  5 | Karan | 60000.00 |
++----+-------+----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUDENT 
+    -> WHERE STUDENTID IN (SELECT id FROM EMPLOYEE WHERE salary = 35000);
+Empty set (0.00 sec)
+
+mysql> WHERE STUDENTID= (SELECT id FROM EMPLOYEE WHERE salary = 35000);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE STUDENTID= (SELECT id FROM EMPLOYEE WHERE salary = 35000)' at line 1
+mysql> SELECT * 
+    -> FROM STUDENT 
+    -> WHERE STUDENTID = (SELECT id FROM EMPLOYEE WHERE salary = 35000);
+Empty set (0.00 sec)
+
+mysql> INSERT INTO STUDENT (studentID, studentName)
+    -> VALUES
+    -> (101, 'Riya'),
+    -> (102, 'Arjun');
+ERROR 1062 (23000): Duplicate entry '101' for key 'student.PRIMARY'
+mysql> DELETE FROM STUDENT WHERE studentID IN (101, 102);
+Query OK, 2 rows affected (0.01 sec)
+
+mysql> 
+mysql> INSERT INTO STUDENT (studentID, studentName)
+    -> VALUES
+    -> (101, 'Riya'),
+    -> (102, 'Arjun');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM STUDENT
+    ->     -> WHERE STUDENTID IN (SELECT id FROM EMPLOYEE WHERE salary = 35000);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> WHERE STUDENTID IN (SELECT id FROM EMPLOYEE WHERE salary = 35000)' at line 2
+mysql> SELECT * 
+    -> FROM STUDENT 
+    -> WHERE STUDENTID IN (SELECT id FROM EMPLOYEE WHERE salary = 35000);
+Empty set (0.00 sec)
+
+mysql> SELECT *FROM STUDENT;
++-----------+-------------+
+| studentID | studentName |
++-----------+-------------+
+|       101 | Riya        |
+|       102 | Arjun       |
+|       103 | Meera       |
+|       104 | Vikas       |
+|       105 | Sneha       |
++-----------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE;
++----+-------+----------+
+| id | name  | salary   |
++----+-------+----------+
+|  1 | Amit  | 35000.00 |
+|  2 | Neha  | 42000.00 |
+|  3 | Rohit | 50000.00 |
+|  4 | Sara  | 38000.00 |
+|  5 | Karan | 60000.00 |
++----+-------+----------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE (id, name, salary)
+    -> VALUES
+    -> (101, 'Riya', 35000),
+    -> (102, 'Arjun', 42000);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * 
+    -> FROM STUDENT 
+    -> WHERE STUDENTID IN (SELECT id FROM EMPLOYEE WHERE salary = 35000);
++-----------+-------------+
+| studentID | studentName |
++-----------+-------------+
+|       101 | Riya        |
++-----------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * 
+    -> FROM STUDENT 
+    -> WHERE STUDENTID= (SELECT id FROM EMPLOYEE WHERE salary = 35000);
+ERROR 1242 (21000): Subquery returns more than 1 row
+mysql> SELECT * 
+    -> FROM STUDENT 
+    -> WHERE STUDENTID =SOME (SELECT id FROM EMPLOYEE WHERE salary = 35000);
++-----------+-------------+
+| studentID | studentName |
++-----------+-------------+
+|       101 | Riya        |
++-----------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *FROM STUDENT;
++-----------+-------------+
+| studentID | studentName |
++-----------+-------------+
+|       101 | Riya        |
+|       102 | Arjun       |
+|       103 | Meera       |
+|       104 | Vikas       |
+|       105 | Sneha       |
++-----------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEE;
++-----+-------+----------+
+| id  | name  | salary   |
++-----+-------+----------+
+|   1 | Amit  | 35000.00 |
+|   2 | Neha  | 42000.00 |
+|   3 | Rohit | 50000.00 |
+|   4 | Sara  | 38000.00 |
+|   5 | Karan | 60000.00 |
+| 101 | Riya  | 35000.00 |
+| 102 | Arjun | 42000.00 |
++-----+-------+----------+
+7 rows in set (0.00 sec)
+
+mysql> Terminal close -- exit!
